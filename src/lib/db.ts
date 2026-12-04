@@ -1,11 +1,14 @@
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import bcrypt from "bcryptjs";
 import { hashFlag } from "./security";
 import { seedEightDomains } from "./domains";
 
-export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
+const IS_SERVERLESS = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+export const DATA_DIR =
+  process.env.DATA_DIR || (IS_SERVERLESS ? path.join(os.tmpdir(), "aegishub-data") : path.join(process.cwd(), "data"));
 export const DB_PATH = path.join(DATA_DIR, "platform.db");
 
 declare global {
