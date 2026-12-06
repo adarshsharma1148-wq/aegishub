@@ -9,6 +9,7 @@ import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import { RouteTransition } from "@/components/ui/RouteTransition";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { WorkspaceShell } from "@/components/WorkspaceShell";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Navbar />
             <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 pb-24 md:pb-12">
               <Breadcrumbs />
-              <RouteTransition>{children}</RouteTransition>
+              <WorkspaceShell>
+                <RouteTransition>{children}</RouteTransition>
+              </WorkspaceShell>
             </main>
             <MobileTabBar />
             <AegisAiWidget />

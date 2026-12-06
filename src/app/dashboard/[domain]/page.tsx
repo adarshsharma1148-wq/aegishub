@@ -100,53 +100,7 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[260px_1fr] items-start">
-      {/* Floating Liquid Glass Sidebar */}
-      <aside className="glass-card rounded-3xl p-4 space-y-4 lg:sticky lg:top-20">
-        {/* Domain / Course Dropdown */}
-        <div className="space-y-2">
-          <label htmlFor="active-course-select" className="block px-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-            Active Course / Domain
-          </label>
-          <select
-            id="active-course-select"
-            disabled={switching}
-            value={slug}
-            onChange={(e) => switchDomain(e.target.value as CareerDomainSlug)}
-            className={`w-full rounded-xl border ${spec.accentBorder} bg-white/[0.04] backdrop-blur-md px-3 py-2.5 text-xs font-semibold ${spec.accentColor} focus:outline-none cursor-pointer`}
-          >
-            {CAREER_DOMAIN_LIST.map((d) => (
-              <option key={d.slug} value={d.slug}>
-                {d.title}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="border-t border-white/10 pt-3 space-y-1">
-          <div className="px-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">
-            Workspace Modules
-          </div>
-          {sidebarItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all ${
-                  item.active
-                    ? "bg-white/10 text-white"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </aside>
-
+    <div className="space-y-6">
       {/* Main Animated Domain Workspace */}
       {switching ? (
         <div className="glass-card rounded-3xl p-12">
