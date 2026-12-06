@@ -136,7 +136,7 @@ export default function ProjectsPage() {
           Student Projects &amp; Community Showcase
         </h1>
         <p className="mt-1 text-sm text-slate-400">
-          Share projects you built across all 8 CS domains, get feedback, and showcase your portfolio to hiring companies.
+          Share projects you built across all 5 engineering domains, get feedback, and showcase your portfolio to hiring companies.
         </p>
       </div>
 

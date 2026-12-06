@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ShieldCheck, FileSignature, Briefcase, Bug, CheckCircle2, XCircle, Sparkles } from "lucide-react";
+import { ShieldCheck, FileSignature, Briefcase, Bug, CheckCircle2, XCircle, Sparkles, KeyRound } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { useMotionPreference } from "@/components/ui/MotionProvider";
 import { Surface } from "@/components/ui/DesignSystem";
@@ -32,6 +32,10 @@ export default function ProfilePage() {
   const { userReducedPref, setUserReducedPref } = useMotionPreference();
   const [hireRequests, setHireRequests] = useState<HireReq[]>([]);
   const [reports, setReports] = useState<MyReport[]>([]);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pwSaving, setPwSaving] = useState(false);
 
   async function loadProfileData() {
     const [hrRes, repRes] = await Promise.all([
@@ -62,6 +66,29 @@ export default function ProfilePage() {
       body: JSON.stringify({ id, status }),
     });
     await loadProfileData();
+  }
+
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setPwMsg(null);
+    setPwSaving(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setPwMsg({ ok: false, text: data.error || "Password update failed" });
+      } else {
+        setPwMsg({ ok: true, text: data.message || "Password updated!" });
+        setCurrentPassword("");
+        setNewPassword("");
+      }
+    } finally {
+      setPwSaving(false);
+    }
   }
 
   if (!user) {
@@ -223,6 +250,58 @@ export default function ProfilePage() {
           )}
         </div>
       </div>
+
+      {/* Security & Password Settings */}
+      <Surface className="p-6 space-y-4 max-w-xl">
+        <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <KeyRound className="h-5 w-5 text-cyan-400" /> Account Security &amp; Password
+        </h2>
+        <form onSubmit={handleChangePassword} className="space-y-3">
+          {pwMsg && (
+            <div
+              className={`rounded-lg border px-3 py-2 text-xs ${
+                pwMsg.ok
+                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                  : "border-rose-500/40 bg-rose-500/10 text-rose-300"
+              }`}
+            >
+              {pwMsg.text}
+            </div>
+          )}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1">Current Password</label>
+              <input
+                type="password"
+                required
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1">New Password (min 8 chars)</label>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+          </div>
+          <button
+            type="submit"
+            disabled={pwSaving}
+            className="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50 transition-colors"
+          >
+            {pwSaving ? "Updating..." : "Update Password"}
+          </button>
+        </form>
+      </Surface>
     </div>
   );
 }

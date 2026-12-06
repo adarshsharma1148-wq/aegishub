@@ -35,7 +35,7 @@ export async function PATCH(req: Request) {
 
   const updated = db
     .prepare(
-      `SELECT id, email, name, role, rank, trust_level, nda_signed, identity_verified, skills, bio FROM users WHERE id = ?`
+      `SELECT id, email, name, role, rank, trust_level, nda_signed, identity_verified, skills, bio, primary_domain, secondary_domains FROM users WHERE id = ?`
     )
     .get(user.id);
   return NextResponse.json({ user: updated });

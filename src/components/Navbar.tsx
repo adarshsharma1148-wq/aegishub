@@ -19,6 +19,7 @@ import {
   FolderGit2,
   Sun,
   Moon,
+  Bell,
 } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 import { GuidedTutorial } from "./GuidedTutorial";
@@ -85,6 +86,19 @@ export function Navbar() {
   const { user, logout } = useAuth();
   const [tourOpen, setTourOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState<Array<{ id: string; title: string; detail: string; href: string; tone: string }>>([]);
+
+  useEffect(() => {
+    if (!user) {
+      setNotifications([]);
+      return;
+    }
+    fetch("/api/notifications", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { notifications: [] }))
+      .then((d) => setNotifications(d.notifications || []))
+      .catch(() => {});
+  }, [user, pathname]);
 
   useEffect(() => {
     const saved = localStorage.getItem("aegishub-theme") as "dark" | "light" | null;
@@ -159,6 +173,47 @@ export function Navbar() {
 
             {user ? (
               <>
+                <div className="relative">
+                  <button
+                    onClick={() => setNotifOpen((o) => !o)}
+                    title="Notifications"
+                    className="glass-pill relative flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:text-white"
+                  >
+                    <Bell className="h-3.5 w-3.5" />
+                    {notifications.length > 0 && (
+                      <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[9px] font-bold text-slate-950">
+                        {notifications.length}
+                      </span>
+                    )}
+                  </button>
+
+                  {notifOpen && (
+                    <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-white/15 bg-[#0b0820]/95 backdrop-blur-2xl p-3 shadow-2xl space-y-2 z-50">
+                      <div className="flex items-center justify-between px-1 pb-1 border-b border-white/10">
+                        <span className="text-xs font-bold text-white">Notifications</span>
+                        <span className="text-[10px] text-slate-400">{notifications.length} active</span>
+                      </div>
+                      {notifications.length === 0 ? (
+                        <div className="py-4 text-center text-xs text-slate-400">You&apos;re all caught up.</div>
+                      ) : (
+                        <div className="space-y-1.5 max-h-64 overflow-y-auto">
+                          {notifications.map((n) => (
+                            <Link
+                              key={n.id}
+                              href={n.href}
+                              onClick={() => setNotifOpen(false)}
+                              className="block rounded-xl border border-white/10 bg-white/[0.04] p-2.5 hover:bg-white/[0.09] transition-colors"
+                            >
+                              <div className="text-xs font-semibold text-white">{n.title}</div>
+                              <div className="text-[11px] text-slate-400 truncate">{n.detail}</div>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
                 <Link
                   href="/profile"
                   className="glass-pill flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-200"
