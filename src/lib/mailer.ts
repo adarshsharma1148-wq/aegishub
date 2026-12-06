@@ -32,23 +32,43 @@ export async function sendOtpEmail(
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     const resendFrom = process.env.RESEND_FROM || process.env.SMTP_FROM || "AegisHub <onboarding@resend.dev>";
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: resendFrom,
-        to: [toEmail],
-        subject,
-        text,
-        html,
-      }),
-    });
-    if (!res.ok) {
-      const errBody = await res.text();
-      throw new Error(`Resend API error (${res.status}): ${errBody}`);
+    const idempotencyKey = `otp-${purpose}-${crypto.createHash("sha256").update(`${toEmail}:${code}`).digest("hex").slice(0, 24)}`;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey,
+          },
+          body: JSON.stringify({
+            from: resendFrom,
+            to: [toEmail],
+            subject,
+            text,
+            html,
+          }),
+        });
+
+        if (res.ok) {
+          return { deliveredVia: "resend" };
+        }
+
+        const retryable = res.status === 429 || res.status >= 500;
+        if (!retryable || attempt === 2) {
+          const errBody = await res.text();
+          throw new Error(`Resend API error (${res.status}): ${errBody}`);
+        }
+
+        const retryAfterSec = Number(res.headers.get("retry-after") || "0");
+        const delayMs = retryAfterSec > 0 ? retryAfterSec * 1000 : 400 * Math.pow(2, attempt);
+        await new Promise((r) => setTimeout(r, delayMs));
+      } catch (err) {
+        if (attempt === 2) throw err;
+        await new Promise((r) => setTimeout(r, 400 * Math.pow(2, attempt)));
+      }
     }
     return { deliveredVia: "resend" };
   }
