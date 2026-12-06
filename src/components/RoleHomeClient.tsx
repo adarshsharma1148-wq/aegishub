@@ -23,6 +23,7 @@ import { useAuth } from "./AuthProvider";
 import { GuidedTutorial } from "./GuidedTutorial";
 import { CAREER_DOMAIN_LIST, CareerDomainSlug } from "@/lib/domainWorkspaces";
 import { AnimatedCounter, GlitchSwitchText, SectionHeader, Surface } from "./ui/DesignSystem";
+import { FlowstateLandingSections } from "./FlowstateLandingSections";
 
 interface PlatformStats {
   programs: number;
@@ -328,6 +329,8 @@ export function RoleHomeClient({ stats }: { stats: PlatformStats }) {
           </Link>
         </Surface>
       </section>
+
+      <FlowstateLandingSections primaryHref={user ? primaryHref : "/login"} />
 
       {/* 5. Professional Footer */}
       <footer className="border-t border-white/10 pt-10 pb-4 grid gap-8 sm:grid-cols-3 text-xs text-slate-400">
