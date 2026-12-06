@@ -208,7 +208,6 @@ export async function POST(req: Request) {
       db.prepare(
         `INSERT INTO learn_module_completions (user_id, path_slug, category_slug, module_id) VALUES (?, ?, ?, ?)`
       ).run(user.id, pathSlug, categorySlug, moduleId);
-      db.prepare(`UPDATE users SET points = points + 5 WHERE id = ?`).run(user.id);
       recalculateLeaderboard(db);
       logAudit(db, user.id, "learn.module_completed", "learn_module", null, `${pathSlug}:${categorySlug}:${moduleId}`);
       return NextResponse.json({ ok: true, completed: true, pointsAwarded: 5 });
