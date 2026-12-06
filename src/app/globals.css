@@ -250,9 +250,9 @@ button svg {
   transition: transform 0.28s var(--spring), color 0.2s ease;
 }
 
-a:hover svg,
-button:not(:disabled):hover svg {
-  transform: scale(1.16) rotate(-6deg);
+a:hover svg:not([data-custom-icon]),
+button:not(:disabled):hover svg:not([data-custom-icon]) {
+  transform: scale(1.14) rotate(-5deg);
 }
 
 button:not(:disabled):hover,

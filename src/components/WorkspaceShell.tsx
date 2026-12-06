@@ -82,6 +82,43 @@ function getDomainIcon(slug: CareerDomainSlug) {
   return Shield;
 }
 
+function getIconHoverMotion(label: string) {
+  switch (label) {
+    case "Profile & Settings":
+      return { rotate: 180, scale: 1.15 };
+    case "SOC Triage":
+      return { scale: [1, 1.28, 0.95, 1.22, 1.1], transition: { duration: 0.55 } };
+    case "Bug Bounties":
+      return { rotate: [0, -14, 14, -10, 10, 0], y: -2, transition: { duration: 0.5 } };
+    case "Daily Challenge":
+      return { scale: [1, 1.3, 0.96, 1.2], rotate: [0, -12, 8, 0], transition: { duration: 0.4 } };
+    case "Practical Labs":
+      return { x: [0, 3, 0], scale: 1.18, transition: { duration: 0.35 } };
+    case "Learning Centre":
+      return { scaleX: 1.24, scaleY: 1.06, y: -1 };
+    case "Learning Roadmap":
+      return { rotate: [0, -10, 8, 0], scale: 1.15, transition: { duration: 0.45 } };
+    case "Skills & Assessments":
+      return { rotate: [0, 16, -12, 6, 0], y: -2, transition: { duration: 0.5 } };
+    case "Career & Hiring":
+      return { y: [0, -3, -1], rotate: [0, -6, 4, 0], transition: { duration: 0.4 } };
+    case "Projects & Kanban":
+      return { x: 3, y: -2, scale: 1.12 };
+    case "Personal Workspace":
+      return { y: -3, scaleX: 1.14, skewX: -4 };
+    default: // Overview
+      return { scale: [1, 1.2, 1.08], rotate: 90, transition: { duration: 0.38 } };
+  }
+}
+
+function getDomainIconHover(slug: CareerDomainSlug) {
+  if (slug === "devops") return { y: [0, -3, 0], x: [0, 2, 0], transition: { duration: 0.5 } };
+  if (slug === "ai-ml") return { scale: [1, 1.25, 1.05, 1.2], transition: { duration: 0.5 } };
+  if (slug === "software-development") return { rotate: 90, scale: 1.15 };
+  if (slug === "fullstack") return { scaleX: 1.25, scaleY: 1.08 };
+  return { scale: [1, 1.22, 1.1], y: -2, transition: { duration: 0.38 } };
+}
+
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -165,11 +202,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </label>
             <div className="flex items-center gap-2">
               <motion.div
-                whileHover={{ rotate: [0, -10, 10, 0], scale: 1.15 }}
-                transition={{ duration: 0.45, ease: "easeInOut" }}
+                whileHover={getDomainIconHover(activeSlug)}
+                transition={{ type: "spring", stiffness: 420, damping: 20 }}
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${spec.accentBorder} bg-white/[0.06] ${spec.accentColor}`}
               >
-                <DomainIcon className="h-4 w-4" />
+                <DomainIcon data-custom-icon="true" className="h-4 w-4" />
               </motion.div>
               <select
                 id="global-active-course-select"
@@ -211,20 +248,28 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                         className="glass-pill absolute inset-0 -z-10 rounded-xl"
                       />
                     )}
-                    <motion.span
-                      className="inline-flex items-center justify-center"
-                      whileHover={{ scale: 1.22, rotate: -10, y: -1 }}
-                      transition={{ type: "spring", stiffness: 450, damping: 18 }}
+                    <motion.div
+                      whileHover="hovered"
+                      className="flex items-center gap-2.5 w-full"
                     >
-                      <Icon
-                        className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
-                          isActive ? spec.accentColor : "text-slate-400 group-hover:text-cyan-300"
-                        }`}
-                      />
-                    </motion.span>
-                    <span className="inline-block transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:tracking-wide group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]">
-                      {item.label}
-                    </span>
+                      <motion.span
+                        className="inline-flex items-center justify-center"
+                        variants={{
+                          hovered: getIconHoverMotion(item.label),
+                        }}
+                        transition={{ type: "spring", stiffness: 420, damping: 18 }}
+                      >
+                        <Icon
+                          data-custom-icon="true"
+                          className={`h-3.5 w-3.5 shrink-0 transition-colors duration-200 ${
+                            isActive ? spec.accentColor : "text-slate-400 group-hover:text-cyan-300"
+                          }`}
+                        />
+                      </motion.span>
+                      <span className="inline-block transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:tracking-wide group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]">
+                        {item.label}
+                      </span>
+                    </motion.div>
                   </Link>
                 );
               })}
