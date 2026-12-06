@@ -29,6 +29,7 @@ export function getDb(): DatabaseSync {
   initSchema(db);
   migrateSchema(db);
   seedIfEmpty(db);
+  syncLocalFiveUsers(db);
   seedDomainLabs(db);
   seedEightDomains(db);
   recalculateLeaderboard(db);
@@ -846,6 +847,51 @@ function migrateSchema(db: DatabaseSync) {
   if (!programCols.some((c) => c.name === "domain")) {
     db.exec(`ALTER TABLE programs ADD COLUMN domain TEXT NOT NULL DEFAULT 'cybersec';`);
   }
+}
+
+function syncLocalFiveUsers(db: DatabaseSync) {
+  const localUsers = [
+    { email: "adarsh@aegishub.local", name: "adarsh", role: "student", domain: "cybersecurity" },
+    { email: "arpit@aegishub.local", name: "arpit", role: "student", domain: "fullstack" },
+    { email: "aniket@aegishub.local", name: "aniket", role: "student", domain: "software-development" },
+    { email: "priya@aegishub.local", name: "priya", role: "student", domain: "ai-ml" },
+    { email: "zeeshan@aegishub.local", name: "zeeshan", role: "student", domain: "devops" },
+  ];
+  const allowedEmails = localUsers.map((u) => u.email);
+  const existingCount = db
+    .prepare(`SELECT COUNT(*) AS c FROM users WHERE email NOT IN (${allowedEmails.map(() => "?").join(",")})`)
+    .get(...allowedEmails) as { c: number };
+  const currentLocalCount = db
+    .prepare(`SELECT COUNT(*) AS c FROM users WHERE email IN (${allowedEmails.map(() => "?").join(",")})`)
+    .get(...allowedEmails) as { c: number };
+
+  if (existingCount.c === 0 && currentLocalCount.c === 5) {
+    return;
+  }
+
+  const pwHash = bcrypt.hashSync("_aegieshub@123", 10);
+  for (const u of localUsers) {
+    const found = db.prepare(`SELECT id FROM users WHERE email = ?`).get(u.email) as { id: number } | undefined;
+    if (!found) {
+      db.prepare(
+        `INSERT INTO users (email, password_hash, name, role, rank, trust_level, nda_signed, identity_verified, primary_domain, skills, bio)
+         VALUES (?, ?, ?, ?, 100, 'verified', 1, 1, ?, '', '')`
+      ).run(u.email, pwHash, u.name, u.role, u.domain);
+    } else {
+      db.prepare(`UPDATE users SET password_hash = ?, name = ? WHERE id = ?`).run(pwHash, u.name, found.id);
+    }
+  }
+
+  const adarshRow = db.prepare(`SELECT id FROM users WHERE email = ?`).get("adarsh@aegishub.local") as { id: number };
+  db.prepare(`UPDATE organizations SET owner_user_id = ?`).run(adarshRow.id);
+  db.prepare(`UPDATE reports SET reporter_id = ? WHERE reporter_id NOT IN (SELECT id FROM users WHERE email IN (${allowedEmails.map(() => "?").join(",")}))`).run(
+    adarshRow.id,
+    ...allowedEmails
+  );
+  db.prepare(`UPDATE soc_alerts SET assigned_to = NULL WHERE assigned_to NOT IN (SELECT id FROM users WHERE email IN (${allowedEmails.map(() => "?").join(",")}))`).run(
+    ...allowedEmails
+  );
+  db.prepare(`DELETE FROM users WHERE email NOT IN (${allowedEmails.map(() => "?").join(",")})`).run(...allowedEmails);
 }
 
 function seedDomainLabs(db: DatabaseSync) {

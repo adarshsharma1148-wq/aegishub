@@ -5,15 +5,21 @@ import { SESSION_COOKIE, signToken } from "@/lib/auth";
 
 export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json();
-    if (!email || !password) {
-      return NextResponse.json({ error: "Email and password are required" }, { status: 400 });
+    const body = await req.json();
+    const rawIdentifier = String(body.identifier || body.email || "").trim().toLowerCase();
+    const password = String(body.password || "");
+
+    if (!rawIdentifier || !password) {
+      return NextResponse.json({ error: "Name/email and password are required" }, { status: 400 });
     }
 
     const db = getDb();
     const user = db
-      .prepare(`SELECT id, email, password_hash, name, role, rank, trust_level, nda_signed, identity_verified, primary_domain, secondary_domains FROM users WHERE email = ?`)
-      .get(String(email).trim().toLowerCase()) as
+      .prepare(
+        `SELECT id, email, password_hash, name, role, rank, trust_level, nda_signed, identity_verified, primary_domain, secondary_domains
+         FROM users WHERE LOWER(email) = ? OR LOWER(name) = ?`
+      )
+      .get(rawIdentifier, rawIdentifier) as
       | {
           id: number;
           email: string;
@@ -29,11 +35,11 @@ export async function POST(req: Request) {
         }
       | undefined;
 
-    if (!user || !bcrypt.compareSync(String(password), user.password_hash)) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
+    if (!user || !bcrypt.compareSync(password, user.password_hash)) {
+      return NextResponse.json({ error: "Invalid username or password" }, { status: 401 });
     }
 
-    logAudit(db, user.id, "auth.login", "user", user.id, `Logged in as ${user.role}`);
+    logAudit(db, user.id, "auth.login", "user", user.id, `Logged in as ${user.name}`);
 
     const token = signToken(user.id);
     const res = NextResponse.json({
@@ -53,6 +59,7 @@ export async function POST(req: Request) {
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });
