@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { AnimatedProgress, AnimatedSwitchTabs } from "@/components/ui/DesignSystem";
+import { LearnPathsSection } from "@/components/LearnPathsSection";
 
 interface DomainInfo {
   id: number;
@@ -288,9 +289,10 @@ export default function DomainHubPage({ params }: { params: Promise<{ domain: st
         ]}
       />
 
-      {/* TAB 1: Deep Lessons */}
+      {/* TAB 1: Structured Learning Paths + Deep Lessons */}
       {tab === "learn" && (
-        <div className="space-y-4">
+        <div className="space-y-6">
+          <LearnPathsSection initialDomain={slug} />
           {lessonMsg && (
             <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300">
               {lessonMsg}
