@@ -834,6 +834,10 @@ function migrateSchema(db: DatabaseSync) {
   if (!userCols.some((c) => c.name === "secondary_domains")) {
     db.exec(`ALTER TABLE users ADD COLUMN secondary_domains TEXT NOT NULL DEFAULT '[]';`);
   }
+  if (!userCols.some((c) => c.name === "phone")) {
+    db.exec(`ALTER TABLE users ADD COLUMN phone TEXT DEFAULT NULL;`);
+  }
+  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone) WHERE phone IS NOT NULL;`);
   const challengeCols = db.prepare(`PRAGMA table_info(challenges)`).all() as Array<{ name: string }>;
   if (!challengeCols.some((c) => c.name === "domain")) {
     db.exec(`ALTER TABLE challenges ADD COLUMN domain TEXT NOT NULL DEFAULT 'cybersec';`);

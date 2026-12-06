@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Shield, KeyRound, UserPlus, Sparkles, MailCheck, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { AnimatedSwitchTabs, GlitchSwitchText } from "@/components/ui/DesignSystem";
+import { PhoneEmailSignIn } from "@/components/PhoneEmailSignIn";
 
 const DEMO_ACCOUNTS = [
   { label: "Student (Adarsh)", email: "adarsh@shoolini.edu", role: "student", desc: "Choose or switch any of the 5 Domain Workspaces" },
@@ -393,6 +394,13 @@ export default function LoginPage() {
           </motion.form>
         )}
         </AnimatePresence>
+
+        <PhoneEmailSignIn
+          onSuccess={async (authedUser) => {
+            await refreshUser();
+            router.push(resolvePostAuthRoute(authedUser));
+          }}
+        />
       </div>
 
       {/* Right: Liquid Glass Demo Role Switcher */}
