@@ -2,20 +2,22 @@ import { NextResponse } from "next/server";
 import { getDb, logAudit } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { CareerDomainSlug, isValidCareerDomain } from "@/lib/domainWorkspaces";
-import { DOMAIN_ROADMAPS, DOMAIN_SKILLS, ensurePhase3Tables } from "@/lib/roadmapDb";
+import { DOMAIN_JOB_ROLES, DOMAIN_ROADMAPS, DOMAIN_SKILLS, ensurePhase3Tables } from "@/lib/roadmapDb";
 
 export async function GET(req: Request) {
   const user = await getSessionUser();
   const url = new URL(req.url);
   const rawDom = url.searchParams.get("domain") || user?.primary_domain || "cybersecurity";
   const domain: CareerDomainSlug = isValidCareerDomain(rawDom) ? rawDom : "cybersecurity";
+  const requestedGoal = (url.searchParams.get("goal") || "").trim();
 
   const db = getDb();
   ensurePhase3Tables(db);
 
+  const jobRoles = DOMAIN_JOB_ROLES[domain];
   let config = {
     experience_level: "beginner",
-    career_goal: `Job-ready ${domain} specialist`,
+    career_goal: jobRoles[0].role,
     hours_per_week: 8,
   };
   const completedIds = new Set<string>();
@@ -46,11 +48,21 @@ export async function GET(req: Request) {
       (db.prepare(`SELECT COUNT(*) AS c FROM lab_completions WHERE user_id = ?`).get(user.id) as { c: number }).c;
   }
 
-  const rawMilestones = DOMAIN_ROADMAPS[domain];
-  // Adaptive ordering: if intermediate/advanced, highlight or mark beginner prereqs clearly
-  const milestones = rawMilestones.map((m) => {
+  const activeGoal = requestedGoal || config.career_goal || jobRoles[0].role;
+  const matchedRole = jobRoles.find((r) => r.role === activeGoal) || jobRoles[0];
+  config = { ...config, career_goal: matchedRole.role };
+
+  const allMilestones = DOMAIN_ROADMAPS[domain];
+  const roleMilestoneSet = new Set(matchedRole.milestoneIds);
+  const roleMilestones = matchedRole.milestoneIds
+    .map((id) => allMilestones.find((m) => m.id === id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
+  const milestones = (roleMilestones.length > 0 ? roleMilestones : allMilestones).map((m) => {
     const completed = completedIds.has(m.id);
-    const unlocked = m.prerequisites.every((p) => completedIds.has(p)) || config.experience_level !== "beginner";
+    const unlocked =
+      m.prerequisites.filter((p) => roleMilestoneSet.has(p)).every((p) => completedIds.has(p)) ||
+      config.experience_level !== "beginner";
     const recommendedWeeks = Math.max(1, Math.ceil(m.estimatedHours / Math.max(2, config.hours_per_week)));
     return { ...m, completed, unlocked, recommendedWeeks };
   });
@@ -87,6 +99,8 @@ export async function GET(req: Request) {
   return NextResponse.json({
     domain,
     config,
+    jobRoles,
+    activeRole: matchedRole,
     milestones,
     skills,
     knowledgeGaps,

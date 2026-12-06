@@ -191,6 +191,45 @@ export const DOMAIN_SKILLS: Record<CareerDomainSlug, SkillSpec[]> = {
   ],
 };
 
+export interface JobRoleSpec {
+  role: string;
+  summary: string;
+  milestoneIds: string[];
+}
+
+export const DOMAIN_JOB_ROLES: Record<CareerDomainSlug, JobRoleSpec[]> = {
+  cybersecurity: [
+    { role: "SOC Analyst", summary: "Monitor SIEM/Wazuh telemetry, triage alerts, and map intrusions to MITRE ATT&CK.", milestoneIds: ["sec-1", "sec-4", "sec-2", "sec-6"] },
+    { role: "Penetration Tester", summary: "Run authorized recon, scope checks, web/API exploitation, and PoC reporting.", milestoneIds: ["sec-1", "sec-2", "sec-3", "sec-5", "sec-6"] },
+    { role: "Application Security (AppSec) Engineer", summary: "Eliminate OWASP Top 10 flaws, OAuth2/API bugs, and secure SDLC codebases.", milestoneIds: ["sec-2", "sec-3", "sec-5", "sec-6"] },
+    { role: "Cloud Security Architect", summary: "Harden cloud IAM, metadata boundaries, SIEM visibility, and incident response.", milestoneIds: ["sec-1", "sec-3", "sec-4", "sec-5", "sec-6"] },
+  ],
+  devops: [
+    { role: "DevOps Engineer", summary: "Automate Linux, Docker multi-stage builds, CI/CD pipelines, and Kubernetes.", milestoneIds: ["ops-1", "ops-2", "ops-3", "ops-4", "ops-5"] },
+    { role: "Cloud Architect", summary: "Design declarative Terraform IaC, Kubernetes RBAC, and resilient cloud topologies.", milestoneIds: ["ops-1", "ops-4", "ops-5", "ops-6"] },
+    { role: "Site Reliability Engineer (SRE)", summary: "Own SLOs, /healthz probes, rotating logs, Kubernetes reliability, and incident response.", milestoneIds: ["ops-1", "ops-2", "ops-4", "ops-6"] },
+    { role: "Platform & CI/CD Engineer", summary: "Build zero-secret GitHub Actions pipelines, slim containers, and IaC modules.", milestoneIds: ["ops-1", "ops-2", "ops-3", "ops-5"] },
+  ],
+  "ai-ml": [
+    { role: "Machine Learning Engineer", summary: "Build zero-leakage sklearn/PyTorch pipelines and ship monitored ML models.", milestoneIds: ["ai-1", "ai-2", "ai-3", "ai-6"] },
+    { role: "LLM / RAG Systems Engineer", summary: "Architect vector retrieval pipelines, transformer apps, and prompt-injection guardrails.", milestoneIds: ["ai-1", "ai-4", "ai-5", "ai-6"] },
+    { role: "Data Scientist", summary: "Clean datasets, prevent train/test leakage, and evaluate NLP/tabular models.", milestoneIds: ["ai-1", "ai-2", "ai-4"] },
+    { role: "MLOps Engineer", summary: "Track MLflow experiments, enforce LLM safety, and detect production feature drift.", milestoneIds: ["ai-1", "ai-2", "ai-5", "ai-6"] },
+  ],
+  "software-development": [
+    { role: "Software Development Engineer (SDE)", summary: "Master OOP, DSA, SQL, automated testing, and scalable system design.", milestoneIds: ["swe-1", "swe-2", "swe-3", "swe-5", "swe-6"] },
+    { role: "Backend Systems Engineer", summary: "Build ACID-safe APIs, concurrency-safe services, and resilient microservices.", milestoneIds: ["swe-1", "swe-3", "swe-4", "swe-6"] },
+    { role: "Performance & Concurrency Engineer", summary: "Eliminate deadlocks, memory leaks, and O(n^2) bottlenecks in high-load systems.", milestoneIds: ["swe-2", "swe-4", "swe-6"] },
+    { role: "QA & Test Automation Engineer", summary: "Design clean test suites, SQL data checks, and CI quality gates.", milestoneIds: ["swe-1", "swe-3", "swe-5"] },
+  ],
+  fullstack: [
+    { role: "Full-stack Web Developer", summary: "Ship end-to-end Next.js, TypeScript, PostgreSQL, and Render/Vercel apps.", milestoneIds: ["fs-1", "fs-2", "fs-3", "fs-4", "fs-6"] },
+    { role: "Frontend React / Next.js Engineer", summary: "Craft accessible UIs, App Router flows, and secure client auth.", milestoneIds: ["fs-1", "fs-2", "fs-4", "fs-6"] },
+    { role: "Full-stack API & SaaS Architect", summary: "Scale atomic APIs, Redis caching, Dockerized backends, and SaaS deployments.", milestoneIds: ["fs-2", "fs-3", "fs-4", "fs-5", "fs-6"] },
+    { role: "Web Security & Performance Engineer", summary: "Fix API race conditions, GraphQL N+1 queries, CORS/CSRF, and caching.", milestoneIds: ["fs-1", "fs-3", "fs-4", "fs-5"] },
+  ],
+};
+
 export function ensurePhase3Tables(db: DatabaseSync) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS roadmap_configs (

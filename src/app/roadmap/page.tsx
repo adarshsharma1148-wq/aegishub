@@ -34,14 +34,19 @@ function RoadmapContent() {
   const [expLevel, setExpLevel] = useState("beginner");
   const [hoursPerWeek, setHoursPerWeek] = useState(8);
   const [careerGoal, setCareerGoal] = useState("");
+  const [jobRoles, setJobRoles] = useState<Array<{ role: string; summary: string; milestoneIds: string[] }>>([]);
+  const [activeRole, setActiveRole] = useState<{ role: string; summary: string } | null>(null);
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [msg, setMsg] = useState("");
 
-  const loadRoadmap = useCallback(async () => {
-    const res = await fetch(`/api/roadmap?domain=${domain}`, { cache: "no-store" });
+  const loadRoadmap = useCallback(async (overrideGoal?: string) => {
+    const goalParam = overrideGoal ? `&goal=${encodeURIComponent(overrideGoal)}` : "";
+    const res = await fetch(`/api/roadmap?domain=${domain}${goalParam}`, { cache: "no-store" });
     if (res.ok) {
       const d = await res.json();
       setMilestones(d.milestones || []);
+      setJobRoles(d.jobRoles || []);
+      setActiveRole(d.activeRole || null);
       setExpLevel(d.config?.experience_level || "beginner");
       setHoursPerWeek(d.config?.hours_per_week || 8);
       setCareerGoal(d.config?.career_goal || "");
@@ -146,20 +151,34 @@ function RoadmapContent() {
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-[11px] text-slate-400 mb-1">Career Goal</label>
+            <label className="block text-[11px] text-slate-400 mb-1">Career Goal (Job Role in Domain)</label>
             <div className="flex gap-2">
-              <input
+              <select
                 value={careerGoal}
-                onChange={(e) => setCareerGoal(e.target.value)}
-                placeholder="e.g. Junior Security Engineer at FinTech"
+                onChange={(e) => {
+                  const nextGoal = e.target.value;
+                  setCareerGoal(nextGoal);
+                  loadRoadmap(nextGoal);
+                }}
                 className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
-              />
+              >
+                {jobRoles.map((jr) => (
+                  <option key={jr.role} value={jr.role}>
+                    {jr.role}
+                  </option>
+                ))}
+              </select>
               <button type="submit" className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400">
-                Update
+                Save Goal
               </button>
             </div>
           </div>
         </div>
+        {activeRole && (
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-slate-300">
+            <strong className="text-emerald-300">{activeRole.role}:</strong> {activeRole.summary}
+          </div>
+        )}
         {msg && <div className="text-xs text-emerald-300">{msg}</div>}
       </form>
 
