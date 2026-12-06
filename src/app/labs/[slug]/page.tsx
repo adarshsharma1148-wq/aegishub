@@ -182,7 +182,7 @@ export default function LabDetailPage({ params }: { params: Promise<{ slug: stri
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">
             <ShieldOff className="h-3.5 w-3.5" /> {ui.envBadge}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-slate-300 font-mono">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md px-3 py-1 text-slate-300 font-mono">
             <Clock className="h-3.5 w-3.5 text-violet-400" /> {Math.floor(elapsedSec / 60)}m {elapsedSec % 60}s
           </span>
         </div>
@@ -210,7 +210,7 @@ export default function LabDetailPage({ params }: { params: Promise<{ slug: stri
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Left: Artifact Code & Log Viewer */}
         <div className="glass-card rounded-2xl overflow-hidden flex flex-col">
-          <div className="flex items-center gap-1 border-b border-slate-800 bg-slate-950 px-3 py-2">
+          <div className="flex items-center gap-1 border-b border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2">
             {lab.files.map((f, idx) => (
               <button
                 key={f.name}
@@ -229,8 +229,8 @@ export default function LabDetailPage({ params }: { params: Promise<{ slug: stri
         </div>
 
         {/* Right: Domain-Native Runner */}
-        <div className="glass-card rounded-2xl bg-slate-950 overflow-hidden flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-4 py-2.5">
+        <div className="glass-card rounded-2xl bg-white/[0.04] backdrop-blur-md overflow-hidden flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.05] backdrop-blur-md px-4 py-2.5">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
               <RunnerIcon className="h-4 w-4 text-emerald-400" /> {ui.runnerTitle}
             </div>
@@ -259,7 +259,7 @@ export default function LabDetailPage({ params }: { params: Promise<{ slug: stri
               e.preventDefault();
               executeCommand(cmdInput);
             }}
-            className="flex border-t border-slate-800 bg-slate-900/80 p-2"
+            className="flex border-t border-white/10 bg-white/[0.05] backdrop-blur-md p-2"
           >
             <span className="px-2 py-1.5 font-mono text-xs text-emerald-400">$</span>
             <input
@@ -290,7 +290,7 @@ export default function LabDetailPage({ params }: { params: Promise<{ slug: stri
               value={flagInput}
               onChange={(e) => setFlagInput(e.target.value)}
               placeholder={ui.submitPlaceholder}
-              className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white focus:border-emerald-500 focus:outline-none"
+              className="flex-1 rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 font-mono text-xs text-white focus:border-emerald-500 focus:outline-none"
             />
             <button
               type="submit"
@@ -332,7 +332,7 @@ export default function LabDetailPage({ params }: { params: Promise<{ slug: stri
           ) : (
             <ul className="space-y-2">
               {lab.hints.slice(0, revealedHints).map((hint, idx) => (
-                <li key={idx} className="rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs text-amber-100">
+                <li key={idx} className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3 text-xs text-amber-100">
                   <strong>Hint {idx + 1}:</strong> {hint}
                 </li>
               ))}

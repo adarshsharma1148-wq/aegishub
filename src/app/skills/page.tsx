@@ -121,7 +121,7 @@ function SkillsContent() {
                   <span>Verified Proficiency</span>
                   <span className="font-mono font-bold text-white">{s.combinedScore}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-slate-950 border border-white/10 overflow-hidden">
+                <div className="h-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/10 overflow-hidden">
                   <div className="h-full bg-cyan-400 transition-all duration-500" style={{ width: `${s.combinedScore}%` }} />
                 </div>
               </div>
@@ -216,7 +216,7 @@ function SkillsContent() {
                       {q.options.map((opt) => (
                         <label
                           key={opt}
-                          className="flex items-center gap-2 rounded-lg border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 cursor-pointer"
+                          className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-slate-200 cursor-pointer"
                         >
                           <input
                             type="radio"
@@ -250,7 +250,7 @@ function SkillsContent() {
 
 export default function SkillsPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/40" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md" />}>
       <SkillsContent />
     </Suspense>
   );

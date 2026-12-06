@@ -113,10 +113,10 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
             disabled={switching}
             value={slug}
             onChange={(e) => switchDomain(e.target.value as CareerDomainSlug)}
-            className={`w-full rounded-xl border ${spec.accentBorder} bg-slate-950/90 px-3 py-2.5 text-xs font-semibold ${spec.accentColor} focus:outline-none cursor-pointer`}
+            className={`w-full rounded-xl border ${spec.accentBorder} bg-white/[0.04] backdrop-blur-md px-3 py-2.5 text-xs font-semibold ${spec.accentColor} focus:outline-none cursor-pointer`}
           >
             {CAREER_DOMAIN_LIST.map((d) => (
-              <option key={d.slug} value={d.slug} className="bg-slate-950 text-white">
+              <option key={d.slug} value={d.slug} className="bg-white/[0.04] backdrop-blur-md text-white">
                 {d.title}
               </option>
             ))}
@@ -232,13 +232,13 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
                 <BarChart3 className="h-4 w-4" /> Your Progress &amp; Rank
               </div>
               <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="rounded-xl border border-white/10 bg-slate-950/60 p-3">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-3">
                   <div className="text-xl font-bold text-emerald-400 font-mono">
                     <AnimatedCounter value={user?.rank ?? 0} suffix=" pts" />
                   </div>
                   <div className="text-[11px] text-slate-400">Unified Score</div>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-slate-950/60 p-3">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-3">
                   <div className="text-xl font-bold text-white uppercase">{user?.trust_level || "standard"}</div>
                   <div className="text-[11px] text-slate-400">Trust Level</div>
                 </div>
@@ -281,7 +281,7 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
               <h2 className="text-base font-bold text-white">Learning Categories ({spec.categories.length})</h2>
               <div className="flex flex-wrap gap-1.5">
                 {spec.categories.map((c) => (
-                  <span key={c} className="rounded-lg border border-white/10 bg-slate-950/70 px-2.5 py-1 text-[11px] text-slate-200">
+                  <span key={c} className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md px-2.5 py-1 text-[11px] text-slate-200">
                     {c}
                   </span>
                 ))}
@@ -308,7 +308,7 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
               <h2 className="text-base font-bold text-white">Practical Labs</h2>
               <ul className="space-y-1.5 text-xs text-slate-300">
                 {spec.labs.map((l) => (
-                  <li key={l} className="flex items-center justify-between rounded-lg border border-white/5 bg-slate-950/50 px-3 py-2">
+                  <li key={l} className="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.04] backdrop-blur-md/50 px-3 py-2">
                     <span>{l}</span>
                     <Link href={spec.trackLink} className="text-emerald-400 hover:underline">Open →</Link>
                   </li>
@@ -320,7 +320,7 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
               <h2 className="text-base font-bold text-white">Domain Projects</h2>
               <ul className="space-y-1.5 text-xs text-slate-300">
                 {spec.projects.map((p) => (
-                  <li key={p} className="flex items-center justify-between rounded-lg border border-white/5 bg-slate-950/50 px-3 py-2">
+                  <li key={p} className="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.04] backdrop-blur-md/50 px-3 py-2">
                     <span>{p}</span>
                     <Link href={`/projects?domain=${projectDomainSlug}`} className="text-cyan-400 hover:underline">Build →</Link>
                   </li>

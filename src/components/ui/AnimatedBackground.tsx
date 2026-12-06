@@ -9,6 +9,8 @@ interface PaletteConfig {
   id: string;
   orb1: string;
   orb2: string;
+  orb3: string;
+  orb4: string;
   spotlight: string;
 }
 
@@ -27,27 +29,73 @@ function resolvePalette(pathname: string, domainQuery: string | null): PaletteCo
       : null;
 
   if (dom === "cybersecurity") {
-    return { id: "cybersecurity", orb1: "rgba(99, 102, 241, 0.14)", orb2: "rgba(59, 130, 246, 0.11)", spotlight: "rgba(99, 102, 241, 0.08)" };
+    return {
+      id: "cybersecurity",
+      orb1: "rgba(99, 102, 241, 0.24)",
+      orb2: "rgba(59, 130, 246, 0.20)",
+      orb3: "rgba(16, 185, 129, 0.16)",
+      orb4: "rgba(168, 85, 247, 0.15)",
+      spotlight: "rgba(99, 102, 241, 0.12)",
+    };
   }
   if (dom === "devops") {
-    return { id: "devops", orb1: "rgba(6, 182, 212, 0.14)", orb2: "rgba(14, 165, 233, 0.11)", spotlight: "rgba(6, 182, 212, 0.08)" };
+    return {
+      id: "devops",
+      orb1: "rgba(6, 182, 212, 0.24)",
+      orb2: "rgba(14, 165, 233, 0.20)",
+      orb3: "rgba(99, 102, 241, 0.15)",
+      orb4: "rgba(20, 184, 166, 0.15)",
+      spotlight: "rgba(6, 182, 212, 0.12)",
+    };
   }
   if (dom === "ai-ml") {
-    return { id: "ai-ml", orb1: "rgba(168, 85, 247, 0.14)", orb2: "rgba(236, 72, 153, 0.09)", spotlight: "rgba(168, 85, 247, 0.08)" };
+    return {
+      id: "ai-ml",
+      orb1: "rgba(168, 85, 247, 0.24)",
+      orb2: "rgba(236, 72, 153, 0.18)",
+      orb3: "rgba(56, 189, 248, 0.15)",
+      orb4: "rgba(99, 102, 241, 0.16)",
+      spotlight: "rgba(168, 85, 247, 0.12)",
+    };
   }
   if (dom === "software-development") {
-    return { id: "software-development", orb1: "rgba(99, 102, 241, 0.14)", orb2: "rgba(56, 189, 248, 0.1)", spotlight: "rgba(99, 102, 241, 0.08)" };
+    return {
+      id: "software-development",
+      orb1: "rgba(99, 102, 241, 0.24)",
+      orb2: "rgba(56, 189, 248, 0.20)",
+      orb3: "rgba(168, 85, 247, 0.15)",
+      orb4: "rgba(16, 185, 129, 0.14)",
+      spotlight: "rgba(99, 102, 241, 0.12)",
+    };
   }
   if (dom === "fullstack") {
-    return { id: "fullstack", orb1: "rgba(20, 184, 166, 0.14)", orb2: "rgba(16, 185, 129, 0.11)", spotlight: "rgba(20, 184, 166, 0.08)" };
+    return {
+      id: "fullstack",
+      orb1: "rgba(20, 184, 166, 0.24)",
+      orb2: "rgba(16, 185, 129, 0.20)",
+      orb3: "rgba(0, 165, 201, 0.16)",
+      orb4: "rgba(110, 86, 255, 0.15)",
+      spotlight: "rgba(20, 184, 166, 0.12)",
+    };
   }
   if (pathname.startsWith("/admin") || pathname.startsWith("/company")) {
-    return { id: "admin", orb1: "rgba(245, 158, 11, 0.11)", orb2: "rgba(99, 102, 241, 0.1)", spotlight: "rgba(245, 158, 11, 0.07)" };
+    return {
+      id: "admin",
+      orb1: "rgba(245, 158, 11, 0.20)",
+      orb2: "rgba(99, 102, 241, 0.18)",
+      orb3: "rgba(0, 165, 201, 0.15)",
+      orb4: "rgba(236, 72, 153, 0.12)",
+      spotlight: "rgba(245, 158, 11, 0.10)",
+    };
   }
-  if (pathname.startsWith("/login") || pathname.startsWith("/domain-selection")) {
-    return { id: "auth", orb1: "rgba(16, 185, 129, 0.13)", orb2: "rgba(99, 102, 241, 0.11)", spotlight: "rgba(16, 185, 129, 0.08)" };
-  }
-  return { id: "landing", orb1: "rgba(16, 185, 129, 0.12)", orb2: "rgba(110, 86, 255, 0.11)", spotlight: "rgba(0, 165, 201, 0.075)" };
+  return {
+    id: "landing",
+    orb1: "rgba(16, 185, 129, 0.22)",
+    orb2: "rgba(110, 86, 255, 0.22)",
+    orb3: "rgba(0, 165, 201, 0.18)",
+    orb4: "rgba(236, 72, 153, 0.14)",
+    spotlight: "rgba(0, 165, 201, 0.11)",
+  };
 }
 
 function AnimatedBackgroundInner() {
@@ -61,9 +109,9 @@ function AnimatedBackgroundInner() {
 
   const mouseX = useMotionValue(-600);
   const mouseY = useMotionValue(-600);
-  const springX = useSpring(mouseX, { stiffness: 140, damping: 28, mass: 0.4 });
-  const springY = useSpring(mouseY, { stiffness: 140, damping: 28, mass: 0.4 });
-  const spotlight = useMotionTemplate`radial-gradient(480px circle at ${springX}px ${springY}px, ${palette.spotlight}, transparent 70%)`;
+  const springX = useSpring(mouseX, { stiffness: 120, damping: 24, mass: 0.45 });
+  const springY = useSpring(mouseY, { stiffness: 120, damping: 24, mass: 0.45 });
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${springX}px ${springY}px, ${palette.spotlight}, transparent 68%)`;
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -87,28 +135,59 @@ function AnimatedBackgroundInner() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden cyber-grid-bg" aria-hidden="true">
-      {/* Lightweight cursor spotlight (desktop only) */}
+      {/* Slow flowing ambient gradient wash */}
+      <motion.div
+        animate={shouldAnimate ? { opacity: [0.55, 0.85, 0.55], scale: [1, 1.04, 1] } : undefined}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          background: `linear-gradient(125deg, ${palette.orb3} 0%, transparent 45%, ${palette.orb4} 100%)`,
+          willChange: "transform, opacity",
+        }}
+        className="absolute inset-0"
+      />
+
+      {/* Cursor-following colour refraction spotlight (desktop only) */}
       {shouldAnimate && !isMobile && <motion.div className="absolute inset-0" style={{ background: spotlight }} />}
 
-      {/* GPU-friendly radial gradient mesh orbs (no heavy blur filter passes) */}
+      {/* 4 Large drifting colour blobs for glass refraction */}
       <motion.div
-        animate={shouldAnimate ? { x: [0, 36, -18, 0], y: [0, -24, 18, 0] } : undefined}
+        animate={shouldAnimate ? { x: [0, 56, -24, 0], y: [0, -34, 26, 0], scale: [1, 1.08, 0.96, 1] } : undefined}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
         style={{
-          background: `radial-gradient(circle, ${palette.orb1} 0%, transparent 70%)`,
+          background: `radial-gradient(circle, ${palette.orb1} 0%, transparent 68%)`,
           willChange: "transform",
         }}
-        className="absolute -top-40 -left-32 h-[560px] w-[560px] rounded-full"
+        className="absolute -top-44 -left-36 h-[640px] w-[640px] rounded-full"
       />
 
       <motion.div
-        animate={shouldAnimate ? { x: [0, -40, 24, 0], y: [0, 28, -16, 0] } : undefined}
-        transition={{ duration: 24, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        animate={shouldAnimate ? { x: [0, -64, 32, 0], y: [0, 40, -24, 0], scale: [1, 0.94, 1.07, 1] } : undefined}
+        transition={{ duration: 24, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
         style={{
-          background: `radial-gradient(circle, ${palette.orb2} 0%, transparent 70%)`,
+          background: `radial-gradient(circle, ${palette.orb2} 0%, transparent 68%)`,
           willChange: "transform",
         }}
-        className="absolute top-1/4 -right-40 h-[620px] w-[620px] rounded-full"
+        className="absolute top-1/4 -right-44 h-[680px] w-[680px] rounded-full"
+      />
+
+      <motion.div
+        animate={shouldAnimate ? { x: [0, 44, -36, 0], y: [0, -42, 20, 0] } : undefined}
+        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+        style={{
+          background: `radial-gradient(circle, ${palette.orb3} 0%, transparent 70%)`,
+          willChange: "transform",
+        }}
+        className="absolute -bottom-48 left-1/4 h-[580px] w-[580px] rounded-full"
+      />
+
+      <motion.div
+        animate={shouldAnimate ? { x: [0, -32, 48, 0], y: [0, 30, -36, 0] } : undefined}
+        transition={{ duration: 26, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+        style={{
+          background: `radial-gradient(circle, ${palette.orb4} 0%, transparent 70%)`,
+          willChange: "transform",
+        }}
+        className="absolute top-2/3 -left-24 h-[520px] w-[520px] rounded-full"
       />
     </div>
   );

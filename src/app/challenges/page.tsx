@@ -149,7 +149,7 @@ function ChallengesContent() {
                   value={answers[c.id] || ""}
                   onChange={(e) => setAnswers((prev) => ({ ...prev, [c.id]: e.target.value }))}
                   placeholder="Enter answer..."
-                  className="flex-1 rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white"
+                  className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 />
                 <button type="submit" className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400">
                   Submit
@@ -171,7 +171,7 @@ function ChallengesContent() {
 
 export default function ChallengesPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/40" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md" />}>
       <ChallengesContent />
     </Suspense>
   );

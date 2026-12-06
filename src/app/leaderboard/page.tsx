@@ -88,7 +88,7 @@ export default function LeaderboardPage() {
       <Surface className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-slate-950 text-[11px] uppercase text-slate-400">
+            <thead className="border-b border-white/10 bg-white/[0.04] backdrop-blur-md text-[11px] uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-3">Rank</th>
                 <th className="px-4 py-3">Talent</th>
@@ -101,7 +101,7 @@ export default function LeaderboardPage() {
             </thead>
             <tbody className="divide-y divide-slate-800/70">
               {entries.map((row, idx) => (
-                <tr key={row.user_id} className="hover:bg-slate-900/90">
+                <tr key={row.user_id} className="hover:bg-white/[0.05] backdrop-blur-md">
                   <td className="px-4 py-4 font-mono font-bold text-amber-400">#{idx + 1}</td>
                   <td className="px-4 py-4">
                     <div className="font-semibold text-white text-sm">{row.name}</div>
@@ -186,7 +186,7 @@ export default function LeaderboardPage() {
                       className={`rounded px-2 py-0.5 text-[10px] border transition-colors ${
                         roleTitle === preset
                           ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
-                          : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"
+                          : "border-white/15 bg-white/[0.04] backdrop-blur-md text-slate-400 hover:text-white"
                       }`}
                     >
                       {preset}
@@ -197,7 +197,7 @@ export default function LeaderboardPage() {
                   required
                   value={roleTitle}
                   onChange={(e) => setRoleTitle(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -205,7 +205,7 @@ export default function LeaderboardPage() {
                 <input
                   value={compensation}
                   onChange={(e) => setCompensation(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -216,7 +216,7 @@ export default function LeaderboardPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="We were impressed by your verified findings and lab score..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 />
               </div>
               {hireStatus && (

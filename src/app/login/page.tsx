@@ -242,7 +242,7 @@ export default function LoginPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Rivera"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -250,7 +250,7 @@ export default function LoginPage() {
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as "student" | "researcher" | "company")}
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
                   >
                     <option value="student">Learner / Student (Personalised Domain Workspace)</option>
                     <option value="researcher">Security Researcher / Engineer</option>
@@ -263,7 +263,7 @@ export default function LoginPage() {
                     value={skills}
                     onChange={(e) => setSkills(e.target.value)}
                     placeholder="Python, React, Docker, SQL"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
               </>
@@ -277,7 +277,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
@@ -302,7 +302,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             )}
@@ -350,7 +350,7 @@ export default function LoginPage() {
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value)}
                 placeholder="123456"
-                className="w-full rounded-xl border border-white/15 bg-slate-950/80 px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-emerald-300 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-white/[0.04] backdrop-blur-md px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-emerald-300 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
@@ -363,7 +363,7 @@ export default function LoginPage() {
                   minLength={8}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-sm text-white"
                 />
               </div>
             )}

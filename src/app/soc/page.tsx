@@ -92,8 +92,8 @@ export default function SocWorkspacePage() {
               }}
               className={`w-full rounded-xl border p-4 text-left transition-all ${
                 selected?.id === a.id
-                  ? "border-cyan-500 bg-slate-900"
-                  : "border-slate-800 bg-slate-900/50 hover:border-slate-700"
+                  ? "border-cyan-500 bg-white/[0.05] backdrop-blur-md"
+                  : "border-white/10 bg-white/[0.05] backdrop-blur-md/50 hover:border-white/15"
               }`}
             >
               <div className="flex items-center justify-between text-[10px] font-semibold uppercase">
@@ -119,7 +119,7 @@ export default function SocWorkspacePage() {
         </div>
 
         {/* Inspector */}
-        <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-5">
+        <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 space-y-5">
           {selected ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -136,20 +136,20 @@ export default function SocWorkspacePage() {
 
               <div>
                 <div className="text-xs font-semibold text-slate-400 mb-1.5">Sanitized SIEM Raw Event</div>
-                <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-emerald-300">
+                <pre className="overflow-x-auto rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4 font-mono text-xs text-emerald-300">
                   {selected.raw_log}
                 </pre>
               </div>
 
               {user ? (
-                <form onSubmit={handleUpdate} className="space-y-4 border-t border-slate-800 pt-4">
+                <form onSubmit={handleUpdate} className="space-y-4 border-t border-white/10 pt-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-medium text-slate-300 mb-1">Triage Status</label>
                       <select
                         value={status}
                         onChange={(e) => setStatus(e.target.value as SocAlert["status"])}
-                        className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                        className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                       >
                         <option value="open">Open</option>
                         <option value="investigating">Investigating</option>
@@ -168,7 +168,7 @@ export default function SocWorkspacePage() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Document IOCs, containment actions, or false-positive rationale..."
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                     />
                   </div>
                   <div className="flex items-center gap-3">
@@ -186,7 +186,7 @@ export default function SocWorkspacePage() {
                   </div>
                 </form>
               ) : (
-                <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs text-slate-400">
+                <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3 text-xs text-slate-400">
                   <ShieldAlert className="h-4 w-4 text-amber-400" />
                   Sign in as a SOC Analyst, Researcher, or Company to triage alerts.
                 </div>

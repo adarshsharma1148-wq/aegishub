@@ -31,7 +31,7 @@ export function MobileTabBar() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 backdrop-blur-xl px-2 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.4)]">
+    <nav className="md:hidden fixed bottom-3 left-3 right-3 z-40 glass-card rounded-2xl px-2 py-1.5">
       <div className="grid grid-cols-5 gap-1">
         {tabs.map((t) => {
           const Icon = t.icon;
@@ -41,9 +41,9 @@ export function MobileTabBar() {
             <Link
               key={t.label}
               href={t.href}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition-colors ${
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition-all ${
                 active
-                  ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/20"
+                  ? "glass-pill text-cyan-300 border-t-white/30"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >

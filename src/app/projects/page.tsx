@@ -164,12 +164,12 @@ export default function ProjectsPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Project Title"
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             />
             <select
               value={domainId}
               onChange={(e) => setDomainId(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             >
               {domains.map((d) => (
                 <option key={d.id} value={d.id}>{d.name}</option>
@@ -182,20 +182,20 @@ export default function ProjectsPage() {
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Describe what you built and the architecture..."
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+            className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
           />
           <div className="grid gap-3 sm:grid-cols-2">
             <input
               value={repoUrl}
               onChange={(e) => setRepoUrl(e.target.value)}
               placeholder="https://github.com/..."
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             />
             <input
               value={tags}
               onChange={(e) => setTags(e.target.value)}
               placeholder="Tags (e.g. python, nextjs, docker)"
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             />
           </div>
           <button type="submit" className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400">
@@ -243,7 +243,7 @@ export default function ProjectsPage() {
                 <button
                   onClick={() => toggleLike(p.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold ${
-                    p.liked ? "border-rose-500/40 bg-rose-500/15 text-rose-300" : "border-slate-700 bg-slate-950 text-slate-300"
+                    p.liked ? "border-rose-500/40 bg-rose-500/15 text-rose-300" : "border-white/15 bg-white/[0.04] backdrop-blur-md text-slate-300"
                   }`}
                 >
                   <Heart className="h-3.5 w-3.5" /> {p.like_count}
@@ -252,14 +252,14 @@ export default function ProjectsPage() {
             </div>
 
             {openKanban === p.id && (
-              <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4 space-y-3">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4 space-y-3">
                 {user && (
                   <form onSubmit={(e) => addKanbanTask(p.id, e)} className="flex gap-2">
                     <input
                       value={newTaskTitle}
                       onChange={(e) => setNewTaskTitle(e.target.value)}
                       placeholder="Add milestone task..."
-                      className="flex-1 rounded-lg border border-white/10 bg-slate-900 px-3 py-1.5 text-xs text-white"
+                      className="flex-1 rounded-lg border border-white/10 bg-white/[0.05] backdrop-blur-md px-3 py-1.5 text-xs text-white"
                     />
                     <button type="submit" className="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950">
                       + Task
@@ -272,12 +272,12 @@ export default function ProjectsPage() {
                     { key: "in_progress", label: "In Progress", next: "done", nextLabel: "Done" },
                     { key: "done", label: "Done", next: "todo", nextLabel: "Reopen" },
                   ].map((col) => (
-                    <div key={col.key} className="rounded-xl border border-white/10 bg-slate-900/60 p-3 space-y-2">
+                    <div key={col.key} className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-3 space-y-2">
                       <div className="text-[11px] font-bold uppercase text-slate-400">{col.label}</div>
                       {kanbanTasks
                         .filter((t) => t.status === col.key)
                         .map((t) => (
-                          <div key={t.id} className="rounded-lg border border-white/10 bg-slate-950 p-2.5 text-xs space-y-1.5">
+                          <div key={t.id} className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-2.5 text-xs space-y-1.5">
                             <div className="text-white font-medium">{t.title}</div>
                             {user && (
                               <button
@@ -296,7 +296,7 @@ export default function ProjectsPage() {
             )}
 
             {p.comments.length > 0 && (
-              <div className="space-y-1.5 border-t border-slate-800 pt-3">
+              <div className="space-y-1.5 border-t border-white/10 pt-3">
                 {p.comments.map((c) => (
                   <div key={c.id} className="text-xs text-slate-300">
                     <strong className="text-white">{c.author_name}:</strong> {c.body}
@@ -311,7 +311,7 @@ export default function ProjectsPage() {
                   value={commentText[p.id] || ""}
                   onChange={(e) => setCommentText((prev) => ({ ...prev, [p.id]: e.target.value }))}
                   placeholder="Write a comment..."
-                  className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white"
+                  className="flex-1 rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-1.5 text-xs text-white"
                 />
                 <button type="submit" className="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-white hover:bg-slate-700">
                   <MessageSquare className="h-3.5 w-3.5" /> Comment

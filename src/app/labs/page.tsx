@@ -77,7 +77,7 @@ export default function LabsPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 p-1.5 w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] backdrop-blur-md p-1.5 w-fit">
           {DOMAIN_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -105,7 +105,7 @@ export default function LabsPage() {
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-44 animate-pulse rounded-xl border border-slate-800 bg-slate-900/40" />
+            <div key={i} className="h-44 animate-pulse rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-md" />
           ))}
         </div>
       ) : (
@@ -149,7 +149,7 @@ export default function LabsPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                   <div className="text-xs text-slate-400">
                     Base <span className="font-bold text-violet-300">{lab.base_points} pts</span> + speed bonus
                   </div>

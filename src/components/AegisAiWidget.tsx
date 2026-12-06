@@ -63,31 +63,31 @@ export function AegisAiWidget() {
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="group flex items-center gap-2.5 rounded-full border border-emerald-500/40 bg-slate-950/90 px-4 py-3 text-xs font-semibold text-white shadow-2xl shadow-emerald-500/20 backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-emerald-400"
+          className="glass-pill glass-border-animated group flex items-center gap-2.5 rounded-full px-4 py-3 text-xs font-semibold text-white transition-all duration-300 hover:scale-105"
         >
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400" />
           </span>
-          <Bot className="h-4 w-4 text-emerald-400" />
+          <Bot className="h-4 w-4 text-cyan-300" />
           <span>Ask AegisAI</span>
         </button>
       ) : (
-        <div className="glass-card flex h-[470px] w-[350px] sm:w-[390px] flex-col overflow-hidden rounded-2xl border border-emerald-500/35 animate-fade-up">
+        <div className="glass-card glass-border-animated flex h-[470px] w-[350px] sm:w-[390px] flex-col overflow-hidden rounded-2xl animate-fade-up">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-slate-800/80 bg-slate-950/90 px-4 py-3">
+          <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] backdrop-blur-xl px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">
                 <Sparkles className="h-4 w-4" />
               </div>
               <div>
                 <div className="text-xs font-bold text-white">AegisAI Assistant</div>
-                <div className="text-[10px] text-emerald-400">Project-Trained • Instant Answers</div>
+                <div className="text-[10px] text-cyan-300">Project-Trained • Instant Answers</div>
               </div>
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+              className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -100,19 +100,19 @@ export function AegisAiWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed whitespace-pre-line ${
                     m.sender === "user"
-                      ? "bg-emerald-500 text-slate-950 font-medium"
-                      : "border border-slate-800 bg-slate-900/90 text-slate-200"
+                      ? "bg-gradient-to-b from-white to-slate-200 text-slate-950 font-medium shadow-sm"
+                      : "glass-pill text-slate-200"
                   }`}
                 >
                   {m.text}
                   {m.links && m.links.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-800 pt-2">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/10 pt-2">
                       {m.links.map((l) => (
                         <Link
                           key={l.href}
                           href={l.href}
                           onClick={() => setOpen(false)}
-                          className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-colors"
+                          className="inline-flex items-center gap-1 rounded-md bg-cyan-500/15 border border-cyan-400/25 px-2 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
                         >
                           {l.label} <ArrowUpRight className="h-3 w-3" />
                         </Link>
@@ -126,12 +126,12 @@ export function AegisAiWidget() {
           </div>
 
           {/* Quick Prompts */}
-          <div className="flex gap-1.5 overflow-x-auto border-t border-slate-800/70 bg-slate-950/60 px-3 py-2">
+          <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 bg-white/[0.03] px-3 py-2">
             {quickPrompts.map((qp) => (
               <button
                 key={qp}
                 onClick={() => askAi(qp)}
-                className="whitespace-nowrap rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] text-slate-300 hover:border-emerald-500/40 hover:text-emerald-300 transition-colors"
+                className="glass-pill whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] text-slate-200"
               >
                 {qp}
               </button>
@@ -144,7 +144,7 @@ export function AegisAiWidget() {
               e.preventDefault();
               askAi(input);
             }}
-            className="flex items-center gap-2 border-t border-slate-800 bg-slate-950 p-2.5"
+            className="flex items-center gap-2 border-t border-white/10 bg-white/[0.04] p-2.5"
           >
             <input
               value={input}
@@ -155,7 +155,7 @@ export function AegisAiWidget() {
             <button
               type="submit"
               disabled={sending}
-              className="rounded-lg bg-emerald-500 p-2 text-slate-950 hover:bg-emerald-400 disabled:opacity-50 transition-colors"
+              className="rounded-lg bg-gradient-to-b from-white to-slate-200 p-2 text-slate-950 hover:to-white disabled:opacity-50 transition-all"
             >
               <Send className="h-3.5 w-3.5" />
             </button>

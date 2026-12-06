@@ -127,7 +127,7 @@ function RoadmapContent() {
             <select
               value={expLevel}
               onChange={(e) => setExpLevel(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-3 py-2 text-xs text-white"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             >
               <option value="beginner">Beginner (Enforce Prereqs)</option>
               <option value="intermediate">Intermediate (Unlock All)</option>
@@ -142,7 +142,7 @@ function RoadmapContent() {
               max={60}
               value={hoursPerWeek}
               onChange={(e) => setHoursPerWeek(Number(e.target.value))}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-3 py-2 text-xs text-white"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             />
           </div>
           <div className="sm:col-span-2">
@@ -152,7 +152,7 @@ function RoadmapContent() {
                 value={careerGoal}
                 onChange={(e) => setCareerGoal(e.target.value)}
                 placeholder="e.g. Junior Security Engineer at FinTech"
-                className="flex-1 rounded-xl border border-white/10 bg-slate-950/80 px-3 py-2 text-xs text-white"
+                className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
               />
               <button type="submit" className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400">
                 Update
@@ -197,7 +197,7 @@ function RoadmapContent() {
 
             <div className="flex flex-wrap gap-1.5">
               {m.skills.map((s) => (
-                <span key={s} className="rounded-md bg-slate-950/80 border border-white/10 px-2 py-0.5 text-[10px] text-slate-300">
+                <span key={s} className="rounded-md bg-white/[0.04] backdrop-blur-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-300">
                   {s}
                 </span>
               ))}
@@ -238,7 +238,7 @@ function RoadmapContent() {
                     ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                     : m.unlocked
                     ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
-                    : "bg-slate-900 text-slate-500 border border-white/5 cursor-not-allowed"
+                    : "bg-white/[0.05] backdrop-blur-md text-slate-500 border border-white/5 cursor-not-allowed"
                 }`}
               >
                 {m.completed ? (
@@ -263,7 +263,7 @@ function RoadmapContent() {
 
 export default function RoadmapPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/40" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md" />}>
       <RoadmapContent />
     </Suspense>
   );

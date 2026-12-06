@@ -105,7 +105,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[#050212]/80 backdrop-blur-2xl backdrop-saturate-150 transition-colors">
+      <header className="sticky top-0 z-40 border-b border-white/15 bg-[#070516]/45 backdrop-blur-2xl backdrop-saturate-180 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_-1px_0_rgba(255,255,255,0.06)] transition-colors">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2.5 group">
@@ -130,7 +130,7 @@ export function Navbar() {
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 -z-10 rounded-lg bg-white/10 border border-white/10"
+                        className="glass-pill absolute inset-0 -z-10 rounded-lg"
                       />
                     )}
                     {item.label}

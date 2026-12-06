@@ -161,7 +161,7 @@ export default function DomainSelectionPage() {
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Skills Covered</div>
                     <div className="flex flex-wrap gap-1">
                       {dom.skillsCovered.map((s) => (
-                        <span key={s} className="rounded-md bg-slate-950/80 border border-white/10 px-2 py-0.5 text-[10px] text-slate-200">
+                        <span key={s} className="rounded-md bg-white/[0.04] backdrop-blur-md border border-white/10 px-2 py-0.5 text-[10px] text-slate-200">
                           {s}
                         </span>
                       ))}

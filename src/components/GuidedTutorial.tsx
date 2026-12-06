@@ -175,8 +175,8 @@ export function GuidedTutorial({ open, onClose }: { open: boolean; onClose: () =
   const current = steps[stepIdx] || steps[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fade-up">
-      <div className="glass-card w-full max-w-xl rounded-2xl p-6 sm:p-7 space-y-5 border border-emerald-500/30">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-md p-4 animate-fade-up">
+      <div className="glass-card glass-border-animated w-full max-w-xl rounded-2xl p-6 sm:p-7 space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
@@ -216,7 +216,7 @@ export function GuidedTutorial({ open, onClose }: { open: boolean; onClose: () =
           <h3 className="text-xl font-bold text-white">{current.title}</h3>
           <div className="text-xs font-medium text-cyan-300">{current.subtitle}</div>
           <p className="text-sm text-slate-300 leading-relaxed">{current.body}</p>
-          <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+          <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-3.5">
             {current.tips.map((tip, i) => (
               <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />

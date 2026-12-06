@@ -66,7 +66,7 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-sm text-slate-300">
+      <div className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 text-sm text-slate-300">
         Please <Link href="/login" className="text-emerald-400 underline">sign in</Link> to view your profile.
       </div>
     );
@@ -90,7 +90,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3 pt-2">
-          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/70 p-4">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4">
             <div className="flex items-center gap-3">
               <Sparkles className={`h-5 w-5 ${userReducedPref ? "text-amber-400" : "text-emerald-400"}`} />
               <div>
@@ -110,7 +110,7 @@ export default function ProfilePage() {
               {userReducedPref ? "Reduced" : "Full Motion"}
             </button>
           </div>
-          <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4">
             <div className="flex items-center gap-3">
               <ShieldCheck className={`h-5 w-5 ${user.identity_verified ? "text-emerald-400" : "text-slate-500"}`} />
               <div>
@@ -130,7 +130,7 @@ export default function ProfilePage() {
             )}
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4">
             <div className="flex items-center gap-3">
               <FileSignature className={`h-5 w-5 ${user.nda_signed ? "text-emerald-400" : "text-slate-500"}`} />
               <div>
@@ -154,7 +154,7 @@ export default function ProfilePage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Hire Requests */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 space-y-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Briefcase className="h-5 w-5 text-cyan-400" /> Direct Hire Requests
           </h2>
@@ -163,7 +163,7 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-3">
               {hireRequests.map((hr) => (
-                <div key={hr.id} className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2">
+                <div key={hr.id} className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-cyan-300">{hr.org_name}</span>
                     <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] uppercase text-slate-300">
@@ -183,7 +183,7 @@ export default function ProfilePage() {
                       </button>
                       <button
                         onClick={() => respondHire(hr.id, "declined")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300"
+                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-300"
                       >
                         <XCircle className="h-3.5 w-3.5" /> Decline
                       </button>
@@ -196,7 +196,7 @@ export default function ProfilePage() {
         </div>
 
         {/* My Reports */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 space-y-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Bug className="h-5 w-5 text-emerald-400" /> My Submitted Findings
           </h2>
@@ -205,7 +205,7 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-3">
               {reports.map((r) => (
-                <div key={r.id} className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-1">
+                <div key={r.id} className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4 space-y-1">
                   <div className="flex items-center justify-between text-[10px] uppercase">
                     <span className="font-semibold text-amber-300">{r.severity}</span>
                     <span className="rounded bg-slate-800 px-2 py-0.5 text-emerald-300">{r.status}</span>

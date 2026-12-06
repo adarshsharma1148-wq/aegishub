@@ -120,7 +120,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
   }
 
   if (loading) {
-    return <div className="h-64 animate-pulse rounded-xl border border-slate-800 bg-slate-900/40" />;
+    return <div className="h-64 animate-pulse rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-md" />;
   }
   if (!program) {
     return <div className="text-slate-400">Program not found.</div>;
@@ -138,13 +138,13 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
       </div>
 
       {/* Header */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+      <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 space-y-4">
         <div className="text-xs font-semibold text-emerald-400">{program.org_name}</div>
         <h1 className="text-2xl font-bold text-white">{program.title}</h1>
         <p className="text-sm text-slate-300">{program.description}</p>
 
         <div className="grid gap-4 pt-2 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4">
             <div className="text-xs font-semibold text-emerald-400 mb-2">In-Scope Assets</div>
             <div className="flex flex-wrap gap-1.5">
               {program.scope.map((s) => (
@@ -154,7 +154,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4">
             <div className="text-xs font-semibold text-rose-400 mb-2">Out-of-Scope (Blocked)</div>
             <div className="flex flex-wrap gap-1.5">
               {program.out_of_scope.map((s) => (
@@ -164,7 +164,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4">
             <div className="text-xs font-semibold text-amber-400 mb-2">Reward Table</div>
             <div className="grid grid-cols-2 gap-1 text-xs">
               {Object.entries(program.reward_table).map(([sev, amt]) => (
@@ -177,13 +177,13 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300">
+        <div className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3 text-xs text-slate-300">
           <strong className="text-white">Rules of Engagement &amp; Safe Harbor:</strong> {program.rules}
         </div>
       </div>
 
       {/* Interactive Scope Checker */}
-      <div className="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-5 space-y-3">
+      <div className="rounded-xl border border-cyan-500/30 bg-white/[0.04] backdrop-blur-md p-5 space-y-3">
         <div className="text-sm font-bold text-cyan-300">Pre-Engagement Scope Checker</div>
         <p className="text-xs text-slate-400">
           Verify any domain or endpoint before testing. Out-of-scope targets are automatically blocked and audit-logged.
@@ -193,7 +193,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
             value={checkTarget}
             onChange={(e) => setCheckTarget(e.target.value)}
             placeholder="e.g. api.novapay.io or blog.novapay.io"
-            className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
           />
           <button
             type="submit"
@@ -218,10 +218,10 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
 
       {/* Report Submission + Recent Findings */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+        <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 space-y-4">
           <h2 className="text-lg font-bold text-white">Submit Vulnerability Report</h2>
           {!user ? (
-            <div className="rounded-lg border border-slate-700 bg-slate-950 p-4 text-xs text-slate-300">
+            <div className="rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md p-4 text-xs text-slate-300">
               Please <Link href="/login" className="text-emerald-400 underline">sign in</Link> to submit a finding.
             </div>
           ) : !program.access.allowed ? (
@@ -254,7 +254,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. IDOR in /v2/orders/{id}"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                   />
                 </div>
                 <div>
@@ -264,7 +264,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
                     value={assetValue}
                     onChange={(e) => setAssetValue(e.target.value)}
                     placeholder="api.novapay.io"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                   />
                 </div>
               </div>
@@ -273,7 +273,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
                 <select
                   value={severity}
                   onChange={(e) => setSeverity(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 >
                   <option value="critical">Critical (CVSS 9.0 - 10.0)</option>
                   <option value="high">High (CVSS 7.0 - 8.9)</option>
@@ -290,7 +290,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Explain the root cause and security impact..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -303,7 +303,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
                   value={proof}
                   onChange={(e) => setProof(e.target.value)}
                   placeholder="curl -H 'Authorization: Bearer ...' https://..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-emerald-300"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 font-mono text-xs text-emerald-300"
                 />
               </div>
               <div>
@@ -316,7 +316,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
                   value={suggestedFix}
                   onChange={(e) => setSuggestedFix(e.target.value)}
                   placeholder="Enforce ownership check on server-side query..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
                 />
               </div>
               <button
@@ -332,7 +332,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
         </div>
 
         {/* Program Activity */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-6 space-y-4">
           <h3 className="text-sm font-bold text-white">Program Triage Activity</h3>
           <p className="text-[11px] text-slate-400">
             Responsible disclosure: PoC details remain private until fixed.
@@ -342,7 +342,7 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
               <div className="text-xs text-slate-500">No reports submitted yet.</div>
             ) : (
               reports.map((r) => (
-                <div key={r.id} className="rounded-lg border border-slate-800 bg-slate-950 p-3 space-y-1">
+                <div key={r.id} className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3 space-y-1">
                   <div className="flex items-center justify-between text-[10px] uppercase">
                     <span className="font-semibold text-amber-300">{r.severity}</span>
                     <span className="rounded bg-slate-800 px-1.5 py-0.5 text-emerald-300">{r.status}</span>

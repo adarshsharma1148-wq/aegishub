@@ -128,7 +128,7 @@ export default function AdminConsolePage() {
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               autoRefresh
                 ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                : "border-slate-700 bg-slate-900 text-slate-400"
+                : "border-white/15 bg-white/[0.05] backdrop-blur-md text-slate-400"
             }`}
           >
             <RefreshCw className={`h-3.5 w-3.5 ${autoRefresh ? "animate-spin" : ""}`} />
@@ -188,23 +188,23 @@ export default function AdminConsolePage() {
           <Server className="h-4 w-4" /> Server Runtime &amp; Storage Telemetry
         </div>
         <div className="grid gap-3 text-xs sm:grid-cols-5">
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3">
             <div className="text-slate-400">Runtime</div>
             <div className="font-mono font-semibold text-white mt-0.5">{data.serverHealth.nodeVersion} ({data.serverHealth.env})</div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3">
             <div className="text-slate-400">Uptime</div>
             <div className="font-mono font-semibold text-emerald-400 mt-0.5">{data.serverHealth.uptimeSec}s</div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3">
             <div className="text-slate-400">Memory RSS</div>
             <div className="font-mono font-semibold text-white mt-0.5">{data.serverHealth.memoryMb} MB</div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3">
             <div className="text-slate-400">SQLite DB Size</div>
             <div className="font-mono font-semibold text-white mt-0.5">{data.serverHealth.dbSizeKb} KB</div>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-950 p-3">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-3">
             <div className="text-slate-400">Open SOC Alerts</div>
             <div className="font-mono font-semibold text-amber-300 mt-0.5">{data.stats.openAlerts}</div>
           </div>
@@ -223,7 +223,7 @@ export default function AdminConsolePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search action, actor, or details..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 pl-8 pr-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-lg border border-white/15 bg-white/[0.04] backdrop-blur-md pl-8 pr-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
             />
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function AdminConsolePage() {
               className={`rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase transition-colors ${
                 category === cat
                   ? "bg-amber-500 text-slate-950"
-                  : "border border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                  : "border border-white/10 bg-white/[0.04] backdrop-blur-md text-slate-400 hover:text-white"
               }`}
             >
               {cat}
@@ -251,7 +251,7 @@ export default function AdminConsolePage() {
             data.auditLogs.map((log) => (
               <div
                 key={log.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/90 px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2.5 text-xs"
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-mono text-[10px] text-slate-500">#{log.id}</span>
@@ -274,7 +274,7 @@ export default function AdminConsolePage() {
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+            <thead className="border-b border-white/10 text-[11px] uppercase text-slate-400">
               <tr>
                 <th className="py-2 pr-4">User</th>
                 <th className="py-2 pr-4">Role</th>

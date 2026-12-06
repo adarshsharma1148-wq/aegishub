@@ -127,7 +127,7 @@ export default function ProgramsPage() {
                     {p.scope.map((s) => (
                       <code
                         key={s}
-                        className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] text-emerald-300"
+                        className="rounded border border-white/15 bg-white/[0.04] backdrop-blur-md px-2 py-0.5 text-[11px] text-emerald-300"
                       >
                         {s}
                       </code>
@@ -141,7 +141,7 @@ export default function ProgramsPage() {
                   )}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                   <div className="text-xs text-slate-400">
                     Up to <span className="font-bold text-emerald-400">${maxReward.toLocaleString()}</span> •{" "}
                     {p.report_count} submissions

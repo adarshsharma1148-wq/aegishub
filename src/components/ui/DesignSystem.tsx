@@ -10,6 +10,7 @@ import {
   SPACING_AND_GRIDS,
   TYPOGRAPHY_SCALE,
 } from "@/lib/designTokens";
+import { useMotionPreference } from "./MotionProvider";
 import type { CareerDomainSlug } from "@/lib/domainWorkspaces";
 
 export function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
@@ -51,22 +52,36 @@ export function Surface({
   className = "",
   delay = 0,
   interactive = false,
+  animatedBorder = false,
   domain,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   interactive?: boolean;
+  animatedBorder?: boolean;
   domain?: CareerDomainSlug;
 }) {
+  const { reducedMotion } = useMotionPreference();
   const domainBorder = domain ? DOMAIN_IDENTITIES[domain].borderClass : "";
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (reducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={interactive ? { y: -2 } : undefined}
-      transition={{ duration: 0.3, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`glass-card ${COMPONENT_SIZES.radius.panel} ${domainBorder} ${interactive ? "transition-colors hover:border-white/25" : ""} ${className}`}
+      initial={reducedMotion ? false : { opacity: 0, y: 14, scale: 0.99 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={interactive && !reducedMotion ? { y: -3, scale: 1.005 } : undefined}
+      transition={{ duration: 0.38, delay, ease: [0.16, 1, 0.3, 1] }}
+      onMouseMove={handleMouseMove}
+      className={`glass-card ${COMPONENT_SIZES.radius.panel} ${domainBorder} ${
+        animatedBorder ? "glass-border-animated" : ""
+      } ${className}`}
     >
       {children}
     </motion.div>
@@ -188,7 +203,7 @@ export function AnimatedSwitchTabs<T extends string>({
   layoutId?: string;
 }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+    <div className="glass-pill inline-flex flex-wrap items-center gap-1 rounded-xl p-1">
       {tabs.map((tab) => {
         const isActive = tab.id === active;
         return (
@@ -204,7 +219,7 @@ export function AnimatedSwitchTabs<T extends string>({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                className="absolute inset-0 rounded-lg bg-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.35)]"
+                className="absolute inset-0 rounded-lg bg-gradient-to-b from-white to-slate-200 shadow-[0_0_22px_rgba(255,255,255,0.28)]"
               />
             )}
             <span className="relative z-10 flex items-center gap-1.5">
@@ -278,12 +293,12 @@ export function Button({
 }) {
   const variantCls =
     variant === "primary"
-      ? "bg-white text-[#050212] hover:bg-slate-200"
+      ? "bg-gradient-to-b from-white to-slate-200 text-[#050212] border border-white/60 shadow-[0_8px_24px_-8px_rgba(255,255,255,0.35)] hover:to-white"
       : variant === "accent"
-      ? "bg-[#00a5c9] text-[#050212] hover:bg-[#1cc2e6]"
+      ? "bg-gradient-to-b from-[#22d3ee]/90 to-[#00a5c9]/90 text-[#050212] border border-cyan-200/50 backdrop-blur-md shadow-[0_8px_24px_-8px_rgba(0,165,201,0.45)] hover:from-[#38bdf8] hover:to-[#00a5c9]"
       : variant === "secondary"
-      ? "border border-[var(--border-hairline)] bg-white/[0.04] text-white hover:border-[var(--border-hover)] hover:bg-white/[0.08]"
-      : "text-slate-300 hover:text-white hover:bg-white/[0.05]";
+      ? "glass-pill text-white"
+      : "text-slate-300 hover:text-white hover:bg-white/[0.07]";
 
   return (
     <motion.button
@@ -315,14 +330,14 @@ export function Badge({
 }) {
   const toneCls =
     tone === "success"
-      ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
+      ? "border-emerald-400/35 border-t-emerald-300/60 bg-emerald-500/12 text-emerald-200 backdrop-blur-md"
       : tone === "warning"
-      ? "border-amber-400/30 bg-amber-500/10 text-amber-300"
+      ? "border-amber-400/35 border-t-amber-300/60 bg-amber-500/12 text-amber-200 backdrop-blur-md"
       : tone === "danger"
-      ? "border-rose-400/30 bg-rose-500/10 text-rose-300"
+      ? "border-rose-400/35 border-t-rose-300/60 bg-rose-500/12 text-rose-200 backdrop-blur-md"
       : tone === "accent"
-      ? "border-cyan-400/30 bg-cyan-500/10 text-cyan-300"
-      : "border-[var(--border-hairline)] bg-white/[0.04] text-slate-300";
+      ? "border-cyan-400/35 border-t-cyan-300/60 bg-cyan-500/12 text-cyan-200 backdrop-blur-md"
+      : "border-[var(--border-hairline)] border-t-white/25 bg-white/[0.06] text-slate-200 backdrop-blur-md";
 
   return <span className={`${COMPONENT_SIZES.badge} border ${toneCls} ${className}`}>{children}</span>;
 }
@@ -346,7 +361,7 @@ export function InputField({
     <div className="space-y-1.5">
       {label && <label className={`${TYPOGRAPHY_SCALE.eyebrow} block text-slate-400`}>{label}</label>}
       <input
-        className={`w-full border border-[var(--border-hairline)] bg-[#050212]/70 text-white placeholder:text-slate-500 ${COMPONENT_SIZES.input.md} ${INTERACTION_STATES.focusRing} ${className}`}
+        className={`w-full border border-[var(--border-hairline)] border-t-white/25 bg-white/[0.04] backdrop-blur-xl text-white placeholder:text-slate-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${COMPONENT_SIZES.input.md} ${INTERACTION_STATES.focusRing} ${className}`}
         {...props}
       />
     </div>
@@ -363,7 +378,7 @@ export function SelectField({
     <div className="space-y-1.5">
       {label && <label className={`${TYPOGRAPHY_SCALE.eyebrow} block text-slate-400`}>{label}</label>}
       <select
-        className={`w-full border border-[var(--border-hairline)] bg-[#050212]/85 text-white ${COMPONENT_SIZES.input.md} ${INTERACTION_STATES.focusRing} ${className}`}
+        className={`w-full border border-[var(--border-hairline)] border-t-white/25 bg-[#0c0a1d]/75 backdrop-blur-xl text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${COMPONENT_SIZES.input.md} ${INTERACTION_STATES.focusRing} ${className}`}
         {...props}
       >
         {children}

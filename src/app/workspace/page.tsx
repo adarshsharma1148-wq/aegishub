@@ -173,10 +173,10 @@ export default function PersonalWorkspacePage() {
           <select
             value={selectedDomain}
             onChange={(e) => setSelectedDomain(e.target.value as CareerDomainSlug)}
-            className="glass-pill rounded-xl px-3.5 py-2 text-xs font-semibold text-white bg-slate-950/90 focus:outline-none"
+            className="glass-pill rounded-xl px-3.5 py-2 text-xs font-semibold text-white bg-white/[0.04] backdrop-blur-md focus:outline-none"
           >
             {CAREER_DOMAIN_LIST.map((d) => (
-              <option key={d.slug} value={d.slug} className="bg-slate-950 text-white">
+              <option key={d.slug} value={d.slug} className="bg-white/[0.04] backdrop-blur-md text-white">
                 Course: {d.title}
               </option>
             ))}
@@ -211,18 +211,18 @@ export default function PersonalWorkspacePage() {
               value={taskTitle}
               onChange={(e) => setTaskTitle(e.target.value)}
               placeholder="Add a study task or engineering goal..."
-              className="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+              className="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
             />
             <input
               type="time"
               value={dueTime}
               onChange={(e) => setDueTime(e.target.value)}
-              className="rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             />
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value as "low" | "medium" | "high")}
-              className="rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3 py-2 text-xs text-white"
             >
               <option value="high">High Priority</option>
               <option value="medium">Medium</option>
@@ -274,13 +274,13 @@ export default function PersonalWorkspacePage() {
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
                 placeholder="Note Title (e.g. Kubernetes RBAC Cheatsheet)"
-                className="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+                className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
               />
               <input
                 value={noteFolder}
                 onChange={(e) => setNoteFolder(e.target.value)}
                 placeholder="Folder (e.g. Study Journal, Interview Prep)"
-                className="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+                className="rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
               />
             </div>
             <textarea
@@ -289,7 +289,7 @@ export default function PersonalWorkspacePage() {
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
               placeholder="Write technical notes, commands, or code snippets..."
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
             />
             <button type="submit" className="inline-flex items-center gap-1 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400">
               <Plus className="h-3.5 w-3.5" /> Save Note
@@ -300,7 +300,7 @@ export default function PersonalWorkspacePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search notes by title, folder, or content..."
-            className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
           />
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -331,7 +331,7 @@ export default function PersonalWorkspacePage() {
               value={bmTitle}
               onChange={(e) => setBmTitle(e.target.value)}
               placeholder="Resource Title"
-              className="flex-1 min-w-[180px] rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+              className="flex-1 min-w-[180px] rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
             />
             <input
               required
@@ -339,7 +339,7 @@ export default function PersonalWorkspacePage() {
               value={bmUrl}
               onChange={(e) => setBmUrl(e.target.value)}
               placeholder="https://..."
-              className="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white"
+              className="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-md px-3.5 py-2 text-xs text-white"
             />
             <button type="submit" className="inline-flex items-center gap-1 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950">
               <Plus className="h-3.5 w-3.5" /> Save Bookmark
