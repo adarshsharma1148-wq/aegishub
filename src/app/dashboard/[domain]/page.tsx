@@ -116,7 +116,7 @@ export default function DomainDashboardPage({ params }: { params: Promise<{ doma
             className={`w-full rounded-xl border ${spec.accentBorder} bg-white/[0.04] backdrop-blur-md px-3 py-2.5 text-xs font-semibold ${spec.accentColor} focus:outline-none cursor-pointer`}
           >
             {CAREER_DOMAIN_LIST.map((d) => (
-              <option key={d.slug} value={d.slug} className="bg-white/[0.04] backdrop-blur-md text-white">
+              <option key={d.slug} value={d.slug}>
                 {d.title}
               </option>
             ))}

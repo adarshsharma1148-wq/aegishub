@@ -176,7 +176,7 @@ export default function PersonalWorkspacePage() {
             className="glass-pill rounded-xl px-3.5 py-2 text-xs font-semibold text-white bg-white/[0.04] backdrop-blur-md focus:outline-none"
           >
             {CAREER_DOMAIN_LIST.map((d) => (
-              <option key={d.slug} value={d.slug} className="bg-white/[0.04] backdrop-blur-md text-white">
+              <option key={d.slug} value={d.slug}>
                 Course: {d.title}
               </option>
             ))}

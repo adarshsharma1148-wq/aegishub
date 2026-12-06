@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --bg-base: #050212;
   --bg-surface: rgba(18, 16, 36, 0.42);
   --bg-surface-solid: #0f0d1c;
@@ -19,6 +20,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg-base: #f2f4fb;
   --bg-surface: rgba(255, 255, 255, 0.58);
   --bg-surface-solid: #ffffff;
@@ -49,6 +51,18 @@ pre,
 
 * {
   scroll-behavior: smooth;
+}
+
+select option,
+select optgroup {
+  background-color: #0f0d1c;
+  color: #f8f8fc;
+}
+
+[data-theme="light"] select option,
+[data-theme="light"] select optgroup {
+  background-color: #ffffff;
+  color: #050212;
 }
 
 @keyframes fadeSlideUp {
