@@ -2,8 +2,53 @@ import { NextResponse } from "next/server";
 import { getDb, logAudit } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 
+function ensureDemoProjects(db: ReturnType<typeof getDb>) {
+  const count = (db.prepare(`SELECT COUNT(*) AS c FROM projects`).get() as { c: number }).c;
+  if (count > 0) return;
+
+  const author = db
+    .prepare(`SELECT id FROM users WHERE role IN ('student', 'researcher') ORDER BY id ASC LIMIT 1`)
+    .get() as { id: number } | undefined;
+  if (!author) return;
+
+  const dom1 = db.prepare(`SELECT id FROM domains WHERE slug = 'cybersecurity' LIMIT 1`).get() as { id: number } | undefined;
+  const dom2 = db.prepare(`SELECT id FROM domains WHERE slug = 'cloud-devops' LIMIT 1`).get() as { id: number } | undefined;
+  const fallbackDom = db.prepare(`SELECT id FROM domains LIMIT 1`).get() as { id: number } | undefined;
+
+  const d1 = dom1?.id ?? fallbackDom?.id;
+  const d2 = dom2?.id ?? fallbackDom?.id;
+  if (!d1) return;
+
+  db.prepare(
+    `INSERT INTO projects (user_id, domain_id, title, summary, repo_url, tags)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).run(
+    author.id,
+    d1,
+    "Aegis CLI Security & Audit Scanner",
+    "Lightweight Python + SQLite CLI tool that checks HTTP security headers, validates CSP policies, and exports JSON audit reports.",
+    "https://github.com/adarshsharma1148-wq/aegishub",
+    "python,security,cli,csp"
+  );
+
+  if (d2) {
+    db.prepare(
+      `INSERT INTO projects (user_id, domain_id, title, summary, repo_url, tags)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    ).run(
+      author.id,
+      d2,
+      "CloudScale K8s RBAC & Drift Inspector",
+      "Automated Terraform and Kubernetes manifest checker that flags over-privileged cluster roles and public S3 bucket ACLs before deploy.",
+      "https://github.com/adarshsharma1148-wq/aegishub",
+      "devops,kubernetes,terraform,cloud"
+    );
+  }
+}
+
 export async function GET(req: Request) {
   const db = getDb();
+  ensureDemoProjects(db);
   const user = await getSessionUser();
   const url = new URL(req.url);
   const domainSlug = url.searchParams.get("domain") || "";
