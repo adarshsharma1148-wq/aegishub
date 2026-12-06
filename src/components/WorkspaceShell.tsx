@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   LayoutDashboard,
   FolderGit2,
@@ -15,6 +16,11 @@ import {
   Settings,
   Bug,
   Activity,
+  Shield,
+  Cloud,
+  Brain,
+  Cpu,
+  Code2,
 } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 import {
@@ -68,23 +74,32 @@ function getProjectDomainSlug(slug: CareerDomainSlug): string {
   return "web-development";
 }
 
+function getDomainIcon(slug: CareerDomainSlug) {
+  if (slug === "devops") return Cloud;
+  if (slug === "ai-ml") return Brain;
+  if (slug === "software-development") return Cpu;
+  if (slug === "fullstack") return Code2;
+  return Shield;
+}
+
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, refreshUser } = useAuth();
   const [switching, setSwitching] = useState(false);
 
-  const showSidebar = WORKSPACE_PREFIXES.some(
+  const showBar = WORKSPACE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
 
-  if (!showSidebar) {
+  if (!showBar) {
     return <>{children}</>;
   }
 
   const activeSlug = inferDomainFromPath(pathname, user?.primary_domain);
   const spec = CAREER_DOMAINS[activeSlug];
   const projectDomainSlug = getProjectDomainSlug(activeSlug);
+  const DomainIcon = getDomainIcon(activeSlug);
 
   async function handleDomainSwitch(nextSlug: CareerDomainSlug) {
     setSwitching(true);
@@ -116,75 +131,99 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const sidebarItems = [
+  const barItems = [
     { label: "Overview", href: `/dashboard/${activeSlug}`, match: "/dashboard", icon: LayoutDashboard },
-    { label: "Personal Workspace", href: "/workspace", match: "/workspace", icon: FolderGit2 },
-    { label: "Learning Roadmap", href: `/roadmap?domain=${activeSlug}`, match: "/roadmap", icon: Map },
-    { label: "Skills & Assessments", href: `/skills?domain=${activeSlug}`, match: "/skills", icon: Award },
-    { label: "Learning Centre", href: spec.trackLink, match: "/tracks", icon: BookOpen },
-    { label: "Practical Labs", href: "/labs", match: "/labs", icon: Terminal },
-    { label: "Projects & Kanban", href: `/projects?domain=${projectDomainSlug}`, match: "/projects", icon: FolderGit2 },
-    { label: "Daily Challenge", href: `/challenges?domain=${activeSlug}`, match: "/challenges", icon: Zap },
+    { label: "Workspace", href: "/workspace", match: "/workspace", icon: FolderGit2 },
+    { label: "Roadmap", href: `/roadmap?domain=${activeSlug}`, match: "/roadmap", icon: Map },
+    { label: "Skills", href: `/skills?domain=${activeSlug}`, match: "/skills", icon: Award },
+    { label: "Learn", href: spec.trackLink, match: "/tracks", icon: BookOpen },
+    { label: "Labs", href: "/labs", match: "/labs", icon: Terminal },
+    { label: "Projects", href: `/projects?domain=${projectDomainSlug}`, match: "/projects", icon: FolderGit2 },
+    { label: "Daily", href: `/challenges?domain=${activeSlug}`, match: "/challenges", icon: Zap },
     ...(activeSlug === "cybersecurity"
       ? [
-          { label: "Bug Bounties", href: "/programs", match: "/programs", icon: Bug },
-          { label: "SOC Triage", href: "/soc", match: "/soc", icon: Activity },
+          { label: "Bounties", href: "/programs", match: "/programs", icon: Bug },
+          { label: "SOC", href: "/soc", match: "/soc", icon: Activity },
         ]
       : []),
-    { label: "Career & Hiring", href: "/leaderboard", match: "/leaderboard", icon: Briefcase },
-    { label: "Profile & Settings", href: "/profile", match: "/profile", icon: Settings },
+    { label: "Career", href: "/leaderboard", match: "/leaderboard", icon: Briefcase },
+    { label: "Settings", href: "/profile", match: "/profile", icon: Settings },
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[260px_1fr] items-start">
-      <aside className="glass-card rounded-3xl p-4 space-y-4 lg:sticky lg:top-20">
-        <div className="space-y-2">
-          <label
-            htmlFor="global-active-course-select"
-            className="block px-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400"
-          >
-            Active Course / Domain
-          </label>
-          <select
-            id="global-active-course-select"
-            disabled={switching}
-            value={activeSlug}
-            onChange={(e) => handleDomainSwitch(e.target.value as CareerDomainSlug)}
-            className={`w-full rounded-xl border ${spec.accentBorder} bg-white/[0.04] backdrop-blur-md px-3 py-2.5 text-xs font-semibold ${spec.accentColor} focus:outline-none cursor-pointer`}
-          >
-            {CAREER_DOMAIN_LIST.map((d) => (
-              <option key={d.slug} value={d.slug}>
-                {d.title}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="border-t border-white/10 pt-3 space-y-1">
-          <div className="px-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1">
-            Workspace Modules
+    <div className="space-y-6">
+      {/* Docked Liquid Glass Workspace Bar */}
+      <div className="glass-card sticky top-[62px] z-30 rounded-2xl px-3 py-2.5">
+        <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
+          {/* Active Domain Selector with Animated Icon */}
+          <div className="group flex items-center gap-2 shrink-0">
+            <motion.div
+              whileHover={{ rotate: [0, -10, 10, 0], scale: 1.12 }}
+              transition={{ duration: 0.45, ease: "easeInOut" }}
+              className={`flex h-8 w-8 items-center justify-center rounded-xl border ${spec.accentBorder} bg-white/[0.06] ${spec.accentColor}`}
+            >
+              <DomainIcon className="h-4 w-4" />
+            </motion.div>
+            <select
+              id="global-active-course-select"
+              disabled={switching}
+              value={activeSlug}
+              onChange={(e) => handleDomainSwitch(e.target.value as CareerDomainSlug)}
+              className={`rounded-xl border ${spec.accentBorder} bg-white/[0.05] backdrop-blur-md px-3 py-1.5 text-xs font-semibold ${spec.accentColor} focus:outline-none cursor-pointer transition-all hover:bg-white/[0.09]`}
+            >
+              {CAREER_DOMAIN_LIST.map((d) => (
+                <option key={d.slug} value={d.slug}>
+                  {d.title}
+                </option>
+              ))}
+            </select>
           </div>
-          {sidebarItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.match || pathname.startsWith(`${item.match}/`);
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all ${
-                  isActive
-                    ? "bg-white/10 text-white shadow-sm"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </aside>
 
+          {/* Horizontal Revolving Module Bar */}
+          <nav
+            aria-label="Workspace modules"
+            className="flex items-center gap-1 overflow-x-auto pb-0.5 xl:pb-0"
+          >
+            {barItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = pathname === item.match || pathname.startsWith(`${item.match}/`);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`group relative flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                    isActive ? "text-white" : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="workspace-bar-active"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      className="glass-pill absolute inset-0 -z-10 rounded-xl"
+                    />
+                  )}
+                  <motion.span
+                    className="inline-flex items-center justify-center"
+                    whileHover={{ scale: 1.22, rotate: -10, y: -1 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 18 }}
+                  >
+                    <Icon
+                      className={`h-3.5 w-3.5 transition-colors duration-200 ${
+                        isActive ? spec.accentColor : "text-slate-400 group-hover:text-cyan-300"
+                      }`}
+                    />
+                  </motion.span>
+                  <span className="inline-block transition-all duration-300 ease-out group-hover:translate-x-0.5 group-hover:tracking-wide group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]">
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+
+      {/* Full-width Workspace Content */}
       <div className="min-w-0">{children}</div>
     </div>
   );
