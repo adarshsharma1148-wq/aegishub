@@ -9,8 +9,12 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: JWT_SECRET
+      - key: AUTH_SECRET
         generateValue: true
+      - key: NEXT_PUBLIC_PHONE_EMAIL_CLIENT_ID
+        value: "15695407177920574360"
+      - key: DATA_DIR
+        value: ./data
       - key: RESEND_API_KEY
         sync: false
       - key: RESEND_FROM
@@ -22,10 +26,6 @@ services:
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
-        sync: false
-      - key: NEXT_PUBLIC_SUPABASE_URL
-        sync: false
-      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
         sync: false
       - key: DATABASE_URL
         sync: false
