@@ -3,46 +3,69 @@ import { getDb, logAudit } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 
 function ensureDemoProjects(db: ReturnType<typeof getDb>) {
-  const count = (db.prepare(`SELECT COUNT(*) AS c FROM projects`).get() as { c: number }).c;
-  if (count > 0) return;
-
   const author = db
     .prepare(`SELECT id FROM users WHERE role IN ('student', 'researcher') ORDER BY id ASC LIMIT 1`)
     .get() as { id: number } | undefined;
   if (!author) return;
 
-  const dom1 = db.prepare(`SELECT id FROM domains WHERE slug = 'cybersecurity' LIMIT 1`).get() as { id: number } | undefined;
-  const dom2 = db.prepare(`SELECT id FROM domains WHERE slug = 'cloud-devops' LIMIT 1`).get() as { id: number } | undefined;
-  const fallbackDom = db.prepare(`SELECT id FROM domains LIMIT 1`).get() as { id: number } | undefined;
+  const getDom = (slug: string) =>
+    (db.prepare(`SELECT id FROM domains WHERE slug = ? LIMIT 1`).get(slug) as { id: number } | undefined)?.id ??
+    (db.prepare(`SELECT id FROM domains LIMIT 1`).get() as { id: number } | undefined)?.id;
 
-  const d1 = dom1?.id ?? fallbackDom?.id;
-  const d2 = dom2?.id ?? fallbackDom?.id;
-  if (!d1) return;
-
+  // Upgrade any old placeholder URL on CloudScale to real Trivy repo
   db.prepare(
-    `INSERT INTO projects (user_id, domain_id, title, summary, repo_url, tags)
-     VALUES (?, ?, ?, ?, ?, ?)`
-  ).run(
-    author.id,
-    d1,
-    "Aegis CLI Security & Audit Scanner",
-    "Lightweight Python + SQLite CLI tool that checks HTTP security headers, validates CSP policies, and exports JSON audit reports.",
-    "https://github.com/adarshsharma1148-wq/aegishub",
-    "python,security,cli,csp"
-  );
+    `UPDATE projects SET repo_url = 'https://github.com/aquasecurity/trivy'
+     WHERE title = 'CloudScale K8s RBAC & Drift Inspector' AND repo_url = 'https://github.com/adarshsharma1148-wq/aegishub'`
+  ).run();
 
-  if (d2) {
-    db.prepare(
-      `INSERT INTO projects (user_id, domain_id, title, summary, repo_url, tags)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    ).run(
-      author.id,
-      d2,
-      "CloudScale K8s RBAC & Drift Inspector",
-      "Automated Terraform and Kubernetes manifest checker that flags over-privileged cluster roles and public S3 bucket ACLs before deploy.",
-      "https://github.com/adarshsharma1148-wq/aegishub",
-      "devops,kubernetes,terraform,cloud"
-    );
+  const demoList = [
+    {
+      slug: "cybersecurity",
+      title: "Aegis CLI Security & Audit Scanner",
+      summary: "Lightweight Python + SQLite CLI tool that checks HTTP security headers, validates CSP policies, and exports JSON audit reports.",
+      repo: "https://github.com/adarshsharma1148-wq/aegishub",
+      tags: "python,security,cli,csp",
+    },
+    {
+      slug: "cloud-devops",
+      title: "CloudScale K8s RBAC & Drift Inspector",
+      summary: "Automated Terraform and Kubernetes manifest checker that flags over-privileged cluster roles and public S3 bucket ACLs before deploy.",
+      repo: "https://github.com/aquasecurity/trivy",
+      tags: "devops,kubernetes,terraform,cloud",
+    },
+    {
+      slug: "cybersecurity",
+      title: "OWASP Juice Shop AppSec Practice Target",
+      summary: "Modern insecure web application covering OWASP Top 10 categories for authorized AppSec training and CTF practice.",
+      repo: "https://github.com/juice-shop/juice-shop",
+      tags: "owasp,appsec,nodejs,ctf",
+    },
+    {
+      slug: "web-development",
+      title: "Full-Stack FastAPI + React + PostgreSQL",
+      summary: "Production full-stack template with JWT auth, Docker Compose, PostgreSQL migrations, and automated CI tests.",
+      repo: "https://github.com/fastapi/full-stack-fastapi-template",
+      tags: "fullstack,react,fastapi,postgresql",
+    },
+    {
+      slug: "ai-machine-learning",
+      title: "LangChain RAG & AI Agents Toolkit",
+      summary: "Framework for building retrieval-augmented generation pipelines, vector store integrations, and tool-calling agents.",
+      repo: "https://github.com/langchain-ai/langchain",
+      tags: "ai,ml,rag,llm,python",
+    },
+  ];
+
+  for (const item of demoList) {
+    const exists = db.prepare(`SELECT id FROM projects WHERE title = ?`).get(item.title);
+    if (!exists) {
+      const domId = getDom(item.slug);
+      if (domId) {
+        db.prepare(
+          `INSERT INTO projects (user_id, domain_id, title, summary, repo_url, tags) VALUES (?, ?, ?, ?, ?, ?)`
+        ).run(author.id, domId, item.title, item.summary, item.repo, item.tags);
+      }
+    }
   }
 }
 

@@ -43,8 +43,10 @@ export default function ProjectsPage() {
   const [openKanban, setOpenKanban] = useState<number | null>(null);
   const [kanbanTasks, setKanbanTasks] = useState<Array<{ id: number; title: string; milestone: string; status: string }>>([]);
   const [newTaskTitle, setNewTaskTitle] = useState("");
+  const [kanbanMsg, setKanbanMsg] = useState("");
 
   async function loadKanban(pid: number) {
+    setKanbanMsg("");
     const res = await fetch(`/api/project-tasks?projectId=${pid}`, { cache: "no-store" });
     if (res.ok) setKanbanTasks((await res.json()).tasks || []);
   }
@@ -52,21 +54,48 @@ export default function ProjectsPage() {
   async function addKanbanTask(pid: number, e: React.FormEvent) {
     e.preventDefault();
     if (!newTaskTitle.trim()) return;
-    await fetch("/api/project-tasks", {
+    setKanbanMsg("");
+    const res = await fetch("/api/project-tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ projectId: pid, title: newTaskTitle }),
     });
+    if (!res.ok) {
+      const d = await res.json();
+      setKanbanMsg(d.error || "Sign in to add Kanban tasks.");
+      return;
+    }
     setNewTaskTitle("");
     await loadKanban(pid);
   }
 
   async function moveKanbanTask(pid: number, taskId: number, status: string) {
-    await fetch("/api/project-tasks", {
+    setKanbanMsg("");
+    const res = await fetch("/api/project-tasks", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: taskId, status }),
     });
+    if (!res.ok) {
+      const d = await res.json();
+      setKanbanMsg(d.error || "Sign in to move Kanban tasks.");
+      return;
+    }
+    await loadKanban(pid);
+  }
+
+  async function deleteKanbanTask(pid: number, taskId: number) {
+    setKanbanMsg("");
+    const res = await fetch("/api/project-tasks", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: taskId }),
+    });
+    if (!res.ok) {
+      const d = await res.json();
+      setKanbanMsg(d.error || "Sign in to delete Kanban tasks.");
+      return;
+    }
     await loadKanban(pid);
   }
 
@@ -253,18 +282,21 @@ export default function ProjectsPage() {
 
             {openKanban === p.id && (
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md p-4 space-y-3">
-                {user && (
-                  <form onSubmit={(e) => addKanbanTask(p.id, e)} className="flex gap-2">
-                    <input
-                      value={newTaskTitle}
-                      onChange={(e) => setNewTaskTitle(e.target.value)}
-                      placeholder="Add milestone task..."
-                      className="flex-1 rounded-lg border border-white/10 bg-white/[0.05] backdrop-blur-md px-3 py-1.5 text-xs text-white"
-                    />
-                    <button type="submit" className="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950">
-                      + Task
-                    </button>
-                  </form>
+                <form onSubmit={(e) => addKanbanTask(p.id, e)} className="flex gap-2">
+                  <input
+                    value={newTaskTitle}
+                    onChange={(e) => setNewTaskTitle(e.target.value)}
+                    placeholder="Add milestone task..."
+                    className="flex-1 rounded-lg border border-white/10 bg-white/[0.05] backdrop-blur-md px-3 py-1.5 text-xs text-white"
+                  />
+                  <button type="submit" className="rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400">
+                    + Task
+                  </button>
+                </form>
+                {kanbanMsg && (
+                  <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200">
+                    {kanbanMsg} (<a href="/login" className="underline text-amber-300">Sign in</a>)
+                  </div>
                 )}
                 <div className="grid gap-3 md:grid-cols-3">
                   {[
@@ -279,14 +311,22 @@ export default function ProjectsPage() {
                         .map((t) => (
                           <div key={t.id} className="rounded-lg border border-white/10 bg-white/[0.04] backdrop-blur-md p-2.5 text-xs space-y-1.5">
                             <div className="text-white font-medium">{t.title}</div>
-                            {user && (
+                            <div className="flex items-center justify-between gap-2">
                               <button
+                                type="button"
                                 onClick={() => moveKanbanTask(p.id, t.id, col.next)}
-                                className="inline-flex items-center gap-1 text-[10px] text-emerald-400 hover:underline"
+                                className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 hover:underline"
                               >
                                 {col.nextLabel} <ArrowRight className="h-2.5 w-2.5" />
                               </button>
-                            )}
+                              <button
+                                type="button"
+                                onClick={() => deleteKanbanTask(p.id, t.id)}
+                                className="text-[10px] text-rose-400 hover:underline"
+                              >
+                                Remove
+                              </button>
+                            </div>
                           </div>
                         ))}
                     </div>
